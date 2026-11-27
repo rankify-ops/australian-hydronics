@@ -87,16 +87,31 @@ export const GROUPS = [
 /** The four ranges the business leads with (from the call). */
 export const FEATURED = [P.heatPumps, P.underfloor, P.radiators, P.valves];
 
-/** Brands seen on the current site. Text marks until we have logo files. */
-export const BRANDS = [
-  "Korado",
-  "Stiebel Eltron",
-  "EvoHeat",
-  "Arden",
-  "Koratherm",
-  "Rheem",
-  "Reclaim Energy",
-  "Imera",
-  "Partage",
-  "ThermaSkirt",
+/**
+ * Brands on the shelf. Logos are the brands' own files (SVG where the brand
+ * publishes one). Partage has no public logo yet, so it stays a text mark
+ * until the client sends one. Koratherm is Korado's range, so it shares the
+ * Korado mark.
+ */
+export const BRANDS: { name: string; logo?: string; h?: number }[] = [
+  { name: "Korado", logo: "/img/brands/korado.svg", h: 22 },
+  { name: "Stiebel Eltron", logo: "/img/brands/stiebel-eltron.svg", h: 20 },
+  { name: "Rheem", logo: "/img/brands/rheem.svg", h: 56 },
+  { name: "EvoHeat", logo: "/img/brands/evoheat.webp", h: 40 },
+  { name: "Arden", logo: "/img/brands/arden.webp", h: 44 },
+  { name: "Reclaim Energy", logo: "/img/brands/reclaim-energy.svg", h: 40 },
+  { name: "Imera", logo: "/img/brands/imera.webp", h: 30 },
+  { name: "ThermaSkirt", logo: "/img/brands/thermaskirt.webp", h: 24 },
+  { name: "Partage" },
+  { name: "Koratherm" },
+];
+
+/** What the hero dial cycles through: the categories people ask for most. */
+export const POPULAR = [
+  { p: P.heatPumps, short: "Heat pumps" },
+  { p: P.gasBoilers, short: "Gas boilers" },
+  { p: P.underfloor, short: "Underfloor" },
+  { p: P.radiators, short: "Radiators" },
+  { p: P.valves, short: "Valves" },
+  { p: P.pumps, short: "Pumps" },
 ];

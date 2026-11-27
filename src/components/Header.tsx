@@ -25,6 +25,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { asset } from "@/lib/basePath";
 import { CONTACT, GROUPS, PRODUCTS } from "@/content/site";
 import { Arrow, EASE } from "@/components/ui";
+import { LiveSearch } from "@/components/Search";
+import { CircleUser, LogIn, Search as SearchIcon, UserPlus } from "lucide-react";
 
 type LinkItem = { icon: typeof Flame; title: string; sub: string; href: string };
 
@@ -179,11 +181,70 @@ const MENUS: { key: string; label: string; render: (onNav: () => void) => ReactN
   },
 ];
 
+function LoginMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const off = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", off);
+    return () => document.removeEventListener("mousedown", off);
+  }, []);
+  return (
+    <div ref={ref} className="relative flex-none">
+      <button
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-label="Log in"
+        className={`flex h-11 items-center gap-2 rounded-full px-3 text-[14px] font-semibold transition-colors duration-300 xl:px-4 ${open ? "bg-white shadow-[0_6px_20px_-10px_rgba(15,26,22,0.3)]" : "bg-ink/[0.05] hover:bg-ink/10"}`}
+      >
+        <CircleUser className="h-[18px] w-[18px]" strokeWidth={1.8} />
+        <span className="hidden xl:inline">Log in</span>
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: EASE }}
+            className="absolute right-0 top-[calc(100%+10px)] z-[120] w-[300px] rounded-2xl border border-line bg-white/95 p-2 shadow-[0_30px_70px_-30px_rgba(15,26,22,0.45)] backdrop-blur-xl"
+          >
+            <a href="#trade" onClick={() => setOpen(false)} className="group flex items-center gap-3 rounded-xl p-3 hover:bg-paper">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-white"><LogIn className="h-[18px] w-[18px]" /></span>
+              <span className="flex-1">
+                <span className="block text-[14.5px] font-semibold">Trade portal</span>
+                <span className="block text-[12.5px] text-mute">Pricing, orders and reorders</span>
+              </span>
+              <Arrow className="h-4 w-4 text-mute" />
+            </a>
+            <a href="#contact" onClick={() => setOpen(false)} className="group flex items-center gap-3 rounded-xl p-3 hover:bg-paper">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-paper"><CircleUser className="h-[18px] w-[18px]" /></span>
+              <span className="flex-1">
+                <span className="block text-[14.5px] font-semibold">My account</span>
+                <span className="block text-[12.5px] text-mute">Quotes, warranties and details</span>
+              </span>
+              <Arrow className="h-4 w-4 text-mute" />
+            </a>
+            <div className="mt-1 border-t border-line p-3">
+              <a href="#trade" onClick={() => setOpen(false)} className="group flex items-center justify-center gap-2 rounded-full bg-brand py-3 text-[14px] font-semibold text-white transition-colors hover:bg-brand-ink">
+                <UserPlus className="h-4 w-4" /> Open a trade account
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export function Header() {
   const [active, setActive] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const [mobileOpen, setMobileOpen] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -227,11 +288,15 @@ export function Header() {
       <header className="fixed inset-x-0 top-0 z-[100] px-3 pt-3" onMouseLeave={close}>
         <div
           className={`mx-auto max-w-[1360px] rounded-[22px] border transition-all duration-500 ${
-            scrolled || active ? "border-line bg-white/95 shadow-[0_10px_40px_-20px_rgba(15,26,22,0.25)] backdrop-blur-xl" : "border-transparent bg-transparent"
+            active
+              ? "border-white/70 bg-white/90 shadow-[0_20px_60px_-24px_rgba(15,26,22,0.35)] backdrop-blur-2xl backdrop-saturate-150"
+              : scrolled
+                ? "border-white/60 bg-white/55 shadow-[0_10px_40px_-20px_rgba(15,26,22,0.25),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-2xl backdrop-saturate-150"
+                : "border-transparent bg-transparent"
           }`}
         >
-          <nav className="flex h-[64px] items-center justify-between gap-4 pl-4 pr-2.5">
-            <a href="#top" aria-label="Australian Hydronics home" className="flex items-center gap-2.5" onMouseEnter={close}>
+          <nav className="flex h-[64px] items-center justify-between gap-3 pl-4 pr-2.5">
+            <a href="#top" aria-label="Australian Hydronics home" className="flex flex-none items-center gap-2.5" onMouseEnter={close}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={asset("/img/logo-mark.webp")} alt="" className="h-[34px] w-auto" />
               <span className="font-display leading-[0.95]">
@@ -248,7 +313,7 @@ export function Header() {
                   onFocus={() => open(m.key)}
                   onClick={() => setActive(active === m.key ? null : m.key)}
                   aria-expanded={active === m.key}
-                  className="relative flex items-center gap-1 rounded-full px-4 py-2 text-[14.5px] font-medium"
+                  className="relative flex items-center gap-1 rounded-full px-3 py-2 text-[14.5px] font-medium xl:px-3.5"
                 >
                   {active === m.key && (
                     <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-paper" transition={{ type: "spring", bounce: 0.15, duration: 0.5 }} />
@@ -261,23 +326,48 @@ export function Header() {
               ))}
             </div>
 
-            <div className="flex items-center gap-2" onMouseEnter={close}>
-              <a href={CONTACT.phoneHref} className="hidden items-center gap-2 rounded-full px-3 py-2 text-[14.5px] font-semibold xl:flex">
+            <div className="flex min-w-0 flex-1 items-center justify-end gap-2" onMouseEnter={close}>
+              <div className="hidden w-full max-w-[300px] md:block">
+                <LiveSearch hotkey placeholder="Search products…" />
+              </div>
+              <button
+                aria-label="Search"
+                onClick={() => setSearchOpen((v) => !v)}
+                className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-ink/[0.05] md:hidden"
+              >
+                <SearchIcon className="h-[18px] w-[18px]" />
+              </button>
+              <a href={CONTACT.phoneHref} aria-label={`Call ${CONTACT.phone}`} className="hidden h-11 w-11 flex-none items-center justify-center rounded-full bg-ink/[0.05] transition-colors hover:bg-ink/10 lg:flex 2xl:hidden">
+                <Phone className="h-[18px] w-[18px] text-brand" />
+              </a>
+              <a href={CONTACT.phoneHref} className="hidden flex-none items-center gap-2 rounded-full px-3 py-2 text-[14.5px] font-semibold 2xl:flex">
                 <Phone className="h-4 w-4 text-brand" /> {CONTACT.phone}
               </a>
-              <a href="#contact" className="group hidden items-center gap-2 rounded-full bg-ink px-5 py-3 text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-brand sm:inline-flex">
+              <LoginMenu />
+              <a href="#contact" className="group hidden flex-none items-center gap-2 whitespace-nowrap rounded-full bg-ink px-5 py-3 text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-brand sm:inline-flex">
                 Get a quote <Arrow className="h-3.5 w-3.5" />
               </a>
               <button
                 aria-label={mobile ? "Close menu" : "Open menu"}
                 onClick={() => setMobile((v) => !v)}
-                className="relative flex h-11 w-11 items-center justify-center rounded-full bg-ink lg:hidden"
+                className="relative flex h-11 w-11 flex-none items-center justify-center rounded-full bg-ink lg:hidden"
               >
                 <motion.span className="absolute h-[2px] w-[18px] rounded bg-white" animate={mobile ? { rotate: 45, y: 0 } : { rotate: 0, y: -4 }} />
                 <motion.span className="absolute h-[2px] w-[18px] rounded bg-white" animate={mobile ? { rotate: -45, y: 0 } : { rotate: 0, y: 4 }} />
               </button>
             </div>
           </nav>
+
+          {/* Mobile search row */}
+          <AnimatePresence initial={false}>
+            {searchOpen && (
+              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }} className="md:hidden">
+                <div className="px-3 pb-3">
+                  <LiveSearch placeholder="Search products, trade, help…" />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Desktop mega menu: one panel that changes height smoothly as you move between menus. */}
           <AnimatePresence>

@@ -2,24 +2,34 @@
 
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { BadgePercent, Clock, FileText, Home, KeyRound, Ruler, Send, ClipboardList, Truck, PackageCheck } from "lucide-react";
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/basePath";
 import { BRANDS, CONTACT, GROUPS, PRODUCTS } from "@/content/site";
 import { Arrow, Button, EASE, Heading, Reveal, useInView } from "@/components/ui";
 
 /* ════════════════════════ 01 · How it fits together ════════════════════════ */
 
+const SOURCES = [
+  { key: "Heat pump", p: PRODUCTS.heatPumps, text: "An air-to-water heat pump pulls heat from outside air and heats the water, usually to 35–55°C. Lowest running cost, and it can cool too." },
+  { key: "Gas boiler", p: PRODUCTS.gasBoilers, text: "A condensing gas boiler heats the water fast and hot, often 60–75°C. A good fit for radiator systems and homes already on gas." },
+  { key: "Wood fired", p: PRODUCTS.woodFired, text: "A wood heater with a water jacket heats the room it's in, and the water for every other room on the loop." },
+];
+
 const NODES = [
-  { p: PRODUCTS.heatPumps, role: "Heat source", text: "The heat pump (or boiler) heats water, usually to 35–55°C for a heat pump system." },
+  { p: PRODUCTS.heatPumps, role: "Heat source", text: "" },
   { p: PRODUCTS.buffer, role: "Buffer", text: "A buffer tank stores that heat so the unit runs in long, efficient cycles instead of short bursts." },
   { p: PRODUCTS.pumps, role: "Circulation", text: "The circulating pump moves warm water out on the flow and brings cooler water back on the return." },
   { p: PRODUCTS.partage, role: "Distribution", text: "A manifold or partage box splits the flow into zones, so each room gets what it needs." },
   { p: PRODUCTS.radiators, role: "Emitters", text: "Radiators, underfloor loops or convectors release the heat into the room, quietly and evenly." },
 ];
 
+
 export function SystemDiagram() {
   const [active, setActive] = useState(0);
-  const node = NODES[active];
+  const [src, setSrc] = useState(0);
+  const source = SOURCES[src];
+  const nodes = NODES.map((n, i) => (i === 0 ? { ...n, p: source.p, text: source.text } : n));
+  const node = nodes[active];
   return (
     <section id="system" className="relative overflow-hidden bg-ink py-24 text-white sm:py-32">
       <div aria-hidden className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:56px_56px]" />
@@ -29,20 +39,36 @@ export function SystemDiagram() {
             dark
             num="01"
             label="How it fits together"
-            title="One loop, five jobs, every part in stock."
+            title="Whatever heats it, the loop is the same."
           />
           <Reveal delay={0.2}>
+            <div className="flex flex-col items-start gap-4 lg:items-end">
+            <div className="flex rounded-full border border-white/10 bg-white/[0.04] p-1" role="tablist" aria-label="Heat source">
+              {SOURCES.map((x, i) => (
+                <button
+                  key={x.key}
+                  role="tab"
+                  aria-selected={src === i}
+                  onClick={() => { setSrc(i); setActive(0); }}
+                  className="relative rounded-full px-4 py-2 text-[13.5px] font-semibold"
+                >
+                  {src === i && <motion.span layoutId="src-pill" className="absolute inset-0 rounded-full bg-white" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
+                  <span className={`relative ${src === i ? "text-ink" : "text-white/70"}`}>{x.key}</span>
+                </button>
+              ))}
+            </div>
             <div className="flex gap-6 text-[13px] text-white/60">
               <span className="flex items-center gap-2"><span className="h-[3px] w-6 rounded bg-flow" /> Flow, warm</span>
               <span className="flex items-center gap-2"><span className="h-[3px] w-6 rounded bg-return" /> Return, cool</span>
+            </div>
             </div>
           </Reveal>
         </div>
 
         <Reveal delay={0.1}>
           <div className="mt-16 flex flex-col items-stretch lg:flex-row lg:items-center">
-            {NODES.map((n, i) => (
-              <Fragment key={n.p.slug}>
+            {nodes.map((n, i) => (
+              <Fragment key={n.role}>
                 <button
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
@@ -57,12 +83,13 @@ export function SystemDiagram() {
                     {active === i && (
                       <motion.span layoutId="node-ring" className="absolute -inset-[6px] rounded-full border border-flow/60" transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />
                     )}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={asset(n.p.img)} alt="" className="max-h-[62%] max-w-[62%] object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110" />
+                    <AnimatePresence mode="popLayout">
+                    <motion.img key={n.p.slug} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ duration: 0.45, ease: EASE }} src={asset(n.p.img)} alt="" className="max-h-[62%] max-w-[62%] object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110" />
+                    </AnimatePresence>
                   </span>
                   <span className="lg:mt-5">
                     <span className="block text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white/45">{n.role}</span>
-                    <span className="font-display mt-1 block text-[17px] font-semibold">{n.p.name}</span>
+                    <span className="font-display mt-1 block text-[17px] font-semibold">{i === 4 ? "Radiators & underfloor" : n.p.name}</span>
                   </span>
                 </button>
                 {i < NODES.length - 1 && (
@@ -82,7 +109,7 @@ export function SystemDiagram() {
         <div className="mt-14 grid gap-6 border-t border-white/10 pt-8 lg:grid-cols-[1fr_auto] lg:items-center">
           <AnimatePresence mode="wait">
             <motion.p
-              key={active}
+              key={`${active}-${src}`}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
@@ -105,7 +132,27 @@ export function SystemDiagram() {
 
 export function Catalogue() {
   const [g, setG] = useState(0);
+  const [flash, setFlash] = useState<string | null>(null);
   const group = GROUPS[g];
+
+  // Picking a product in search opens its tab and highlights the card.
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout>;
+    const on = (e: Event) => {
+      const slug = (e as CustomEvent<string>).detail;
+      const i = GROUPS.findIndex((x) => x.items.some((it) => it.slug === slug));
+      if (i < 0) return;
+      setG(i);
+      setFlash(slug);
+      clearTimeout(t);
+      t = setTimeout(() => setFlash(null), 2200);
+    };
+    window.addEventListener("ah:product", on);
+    return () => {
+      window.removeEventListener("ah:product", on);
+      clearTimeout(t);
+    };
+  }, []);
   return (
     <section id="catalogue" className="mx-auto max-w-[1360px] px-5 py-24 sm:px-8 sm:py-32">
       <Heading num="02" label="The range" title="Shop by what the part does." sub="Twenty hydronic ranges, sorted by where they sit in the loop." />
@@ -141,7 +188,7 @@ export function Catalogue() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.55, delay: i * 0.05, ease: EASE }}
-                className="card-lift group flex flex-col rounded-[20px] border border-line bg-white p-4 sm:p-5"
+                className={`card-lift group flex flex-col rounded-[20px] border bg-white p-4 transition-shadow sm:p-5 ${flash === p.slug ? "border-brand shadow-[0_0_0_4px_var(--brand-soft)]" : "border-line"}`}
               >
                 <span className="relative flex h-[130px] items-center justify-center overflow-hidden rounded-[14px] bg-paper sm:h-[180px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -344,9 +391,19 @@ export function Brands() {
       </Reveal>
       <div className="grid grid-cols-2 sm:grid-cols-5">
         {BRANDS.map((b, i) => (
-          <Reveal key={b} delay={(i % 5) * 0.05}>
-            <div className="group flex h-[96px] items-center justify-center border-b border-line sm:border-r sm:[&:nth-child(5n)]:border-r-0">
-              <span className="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink/35 transition-colors duration-500 group-hover:text-ink">{b}</span>
+          <Reveal key={b.name} delay={(i % 5) * 0.05}>
+            <div className="group flex h-[110px] items-center justify-center border-b border-line px-6 sm:border-r sm:[&:nth-child(5n)]:border-r-0">
+              {b.logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={asset(b.logo)}
+                  alt={b.name}
+                  style={{ height: b.h }}
+                  className="w-auto max-w-full object-contain opacity-55 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0"
+                />
+              ) : (
+                <span className="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink/40 transition-colors duration-500 group-hover:text-ink">{b.name}</span>
+              )}
             </div>
           </Reveal>
         ))}

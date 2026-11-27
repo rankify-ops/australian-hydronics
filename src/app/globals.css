@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
+/*
+ * Same system as rankify.com.au: paper ground, ink type, one brand green,
+ * soft-UI cards, an inset rounded dark hero with grain. The green is sampled
+ * from the Australian Hydronics logo (#007838).
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand: #007838;
+  /* Brand green lifted for use on the dark sections. */
+  --brand-bright: #2fbf6a;
+  /* Brand green as text on paper/white: 5.3:1 on white. */
+  --brand-text: #006a31;
+  --deep: #03140b;
+  --ink: #0a0a0a;
+  --paper: #f5f5f5;
+  --line: #e7e7e7;
+  --grey: #6e6e6e;
+  /* Warm accent for "heat" moments only: the hero glow, the warmth dot. */
+  --heat: #ff7a3d;
+
+  --neu-shadow: 0 6px 24px rgba(0, 0, 0, 0.045), 0 2px 8px rgba(0, 0, 0, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.02);
+  --neu-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.07), 0 4px 12px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.02);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: var(--brand);
+  --color-brand-bright: var(--brand-bright);
+  --color-brand-text: var(--brand-text);
+  --color-deep: var(--deep);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-grey: var(--grey);
+  --color-heat: var(--heat);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-x: hidden;
+}
+
+/* Turned on after load (see SmoothScroll.tsx) so reloads don't animate the
+   scroll restoration and land in the wrong place. */
+html.smooth-scroll {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero-bg {
+  background: radial-gradient(120% 140% at 20% 0%, #0b3a20 0%, var(--deep) 48%, #010805 100%);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(var(--r, 0deg));
+  }
+}
+
+.float-soft {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+/* Slow breathing glow behind the hero products: the "heat". */
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+.glow {
+  animation: glow 9s ease-in-out infinite;
+}
+
+.neu {
+  box-shadow: var(--neu-shadow);
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.neu:hover {
+  box-shadow: var(--neu-shadow-hover);
+  border-color: rgba(0, 120, 56, 0.32);
+}
+
+.neu-btn-dark {
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.22),
+    0 2px 6px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.neu-btn-dark:hover {
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.smooth-scroll {
+    scroll-behavior: auto;
+  }
+  .float-soft,
+  .glow,
+  .marquee-track {
+    animation: none !important;
+  }
 }

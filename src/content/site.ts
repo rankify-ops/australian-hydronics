@@ -1,8 +1,8 @@
 /*
  * Everything the home page says about the business, in one place.
- * Facts here come from the current australianhydronics.com.au and the
- * discovery call. Nothing is invented: no years-in-business, no review count,
- * no "Australia's largest" until the client gives us a number to stand on.
+ * Facts come from the current australianhydronics.com.au and the discovery
+ * call. No years-in-business, review counts or "largest" claims until the
+ * client gives us a number to stand on.
  */
 
 export const CONTACT = {
@@ -13,71 +13,81 @@ export const CONTACT = {
   address: "10 Frankston Gardens Drive",
   suburb: "Carrum Downs VIC 3201",
   office: [
-    ["Mon to Thu", "7:30am to 4:00pm"],
-    ["Friday", "7:30am to 3:00pm"],
+    ["Mon – Thu", "7:30am – 4:00pm"],
+    ["Fri", "7:30am – 3:00pm"],
   ],
   pickups: [
-    ["Mon to Thu", "6:30am to 3:00pm"],
-    ["Friday", "6:30am to 2:30pm"],
+    ["Mon – Thu", "6:30am – 3:00pm"],
+    ["Fri", "6:30am – 2:30pm"],
   ],
 };
 
-export type Range = {
-  slug: string;
-  name: string;
-  line: string;
-  img: string;
+export type Product = { slug: string; name: string; img: string; line?: string };
+
+const p = (slug: string, name: string, line?: string): Product => ({
+  slug,
+  name,
+  img: `/img/cat/${slug}.webp`,
+  line,
+});
+
+export const PRODUCTS = {
+  heatPumps: p("heat-pumps", "Heat pumps", "Air-to-water units for heating, cooling and hot water."),
+  gasBoilers: p("gas-boilers", "Gas boilers", "Condensing wall-hung boilers for hydronic systems."),
+  woodFired: p("wood-fired", "Wood fired boilers", "Wood heaters with a water jacket for hydronics."),
+  packages: p("packages", "Hydronic packages", "Matched kits: heat source, emitters and controls."),
+  radiators: p("radiators", "Panel radiators", "Steel panel radiators in every size a room needs."),
+  designer: p("designer-radiators", "Designer radiators", "Vertical and sculptural radiators."),
+  towelRails: p("towel-rails", "Towel rails", "Hydronic towel rails for bathrooms."),
+  trench: p("trench-convectors", "Trench convectors", "In-floor heaters for glazing and doorways."),
+  thermaskirt: p("thermaskirt", "ThermaSkirt", "Heated skirting board, out of sight."),
+  underfloor: p("underfloor", "Underfloor heating", "Pipe, manifolds, insulation and controls."),
+  pumps: p("circulating-pumps", "Circulating pumps", "Efficient pumps to keep the loop moving."),
+  piping: p("piping", "Piping & fittings", "Insulated pipe and every fitting to join it."),
+  partage: p("partage-boxes", "Partage boxes", "Pre-built manifold and pump stations."),
+  valves: p("radiator-valves", "Radiator valves", "Thermostatic heads, lockshields and fittings."),
+  exchangers: p("heat-exchangers", "Heat exchangers", "Plate and shell exchangers."),
+  buffer: p("buffer-tanks", "Buffer tanks", "Stores heat and evens out the system."),
+  expansion: p("expansion-vessels", "Expansion vessels", "Takes up expansion as the water heats."),
+  header: p("header-tanks", "Header tanks", "Open-vented header and feed tanks."),
+  controls: p("controls", "Controls & thermostats", "Smart thermostats, zoning and app control."),
+  fluid: p("fluid-management", "Fluid management", "Inhibitors, cleaners and filters."),
 };
 
+const P = PRODUCTS;
+
+/** The catalogue, grouped by the job each part does in the loop. */
+export const GROUPS = [
+  {
+    key: "source",
+    name: "Heat sources",
+    blurb: "Where the heat comes from.",
+    items: [P.heatPumps, P.gasBoilers, P.woodFired, P.packages],
+  },
+  {
+    key: "emitters",
+    name: "Emitters",
+    blurb: "Where the heat goes into the room.",
+    items: [P.radiators, P.underfloor, P.designer, P.towelRails, P.trench, P.thermaskirt],
+  },
+  {
+    key: "distribution",
+    name: "Pumps & distribution",
+    blurb: "What moves the water between them.",
+    items: [P.pumps, P.partage, P.valves, P.piping, P.exchangers],
+  },
+  {
+    key: "tanks",
+    name: "Tanks, controls & water",
+    blurb: "What keeps it stable, efficient and clean.",
+    items: [P.buffer, P.expansion, P.header, P.controls, P.fluid],
+  },
+];
+
 /** The four ranges the business leads with (from the call). */
-export const FEATURED: Range[] = [
-  {
-    slug: "heat-pumps",
-    name: "Heat pumps",
-    line: "Air-to-water heat pumps for hydronic heating, cooling and hot water.",
-    img: "/img/cat/heat-pumps.webp",
-  },
-  {
-    slug: "underfloor",
-    name: "Underfloor heating",
-    line: "Pipe, manifolds, insulation and controls for slab and floor systems.",
-    img: "/img/cat/underfloor.webp",
-  },
-  {
-    slug: "radiators",
-    name: "Panel radiators",
-    line: "Steel panel radiators in every size a room calls for.",
-    img: "/img/cat/radiators.webp",
-  },
-  {
-    slug: "radiator-valves",
-    name: "Radiator valves",
-    line: "Thermostatic heads, lockshields and fittings to match.",
-    img: "/img/cat/radiator-valves.webp",
-  },
-];
+export const FEATURED = [P.heatPumps, P.underfloor, P.radiators, P.valves];
 
-/** Everything else in the hydronic range. Solar and water tanks are left out. */
-export const RANGES: Range[] = [
-  { slug: "circulating-pumps", name: "Circulating pumps", line: "", img: "/img/cat/circulating-pumps.webp" },
-  { slug: "gas-boilers", name: "Gas boilers", line: "", img: "/img/cat/gas-boilers.webp" },
-  { slug: "designer-radiators", name: "Designer radiators", line: "", img: "/img/cat/designer-radiators.webp" },
-  { slug: "towel-rails", name: "Towel rails", line: "", img: "/img/cat/towel-rails.webp" },
-  { slug: "trench-convectors", name: "Trench convectors", line: "", img: "/img/cat/trench-convectors.webp" },
-  { slug: "thermaskirt", name: "ThermaSkirt", line: "", img: "/img/cat/thermaskirt.webp" },
-  { slug: "controls", name: "Controls & thermostats", line: "", img: "/img/cat/controls.webp" },
-  { slug: "partage-boxes", name: "Partage boxes", line: "", img: "/img/cat/partage-boxes.webp" },
-  { slug: "buffer-tanks", name: "Buffer tanks", line: "", img: "/img/cat/buffer-tanks.webp" },
-  { slug: "expansion-vessels", name: "Expansion vessels", line: "", img: "/img/cat/expansion-vessels.webp" },
-  { slug: "heat-exchangers", name: "Heat exchangers", line: "", img: "/img/cat/heat-exchangers.webp" },
-  { slug: "piping", name: "Piping & fittings", line: "", img: "/img/cat/piping.webp" },
-  { slug: "fluid-management", name: "Fluid management", line: "", img: "/img/cat/fluid-management.webp" },
-  { slug: "header-tanks", name: "Header tanks", line: "", img: "/img/cat/header-tanks.webp" },
-  { slug: "wood-fired", name: "Wood fired boilers", line: "", img: "/img/cat/wood-fired.webp" },
-  { slug: "packages", name: "Hydronic packages", line: "", img: "/img/cat/packages.webp" },
-];
-
-/** Brands seen on the current site. Text marks until we have the logo files. */
+/** Brands seen on the current site. Text marks until we have logo files. */
 export const BRANDS = [
   "Korado",
   "Stiebel Eltron",

@@ -1,21 +1,21 @@
 import { Header } from "@/components/Header";
-import { BrandMarquee, Hero } from "@/components/sections/Hero";
-import { Ranges } from "@/components/sections/Ranges";
-import { Audiences, DesignService, WhyUs } from "@/components/sections/Middle";
-import { ContactFooter, Faq } from "@/components/sections/Closing";
+import { Hero } from "@/components/Hero";
+import { Audiences, Brands, Catalogue, Contact, DesignService, Faq, SystemDiagram } from "@/components/Sections";
 
 export default function Home() {
   return (
     <>
       <Header />
-      <Hero />
-      <BrandMarquee />
-      <Ranges />
-      <Audiences />
-      <DesignService />
-      <WhyUs />
-      <Faq />
-      <ContactFooter />
+      <main>
+        <Hero />
+        <SystemDiagram />
+        <Catalogue />
+        <Audiences />
+        <DesignService />
+        <Brands />
+        <Faq />
+        <Contact />
+      </main>
     </>
   );
 }

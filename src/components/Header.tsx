@@ -1,222 +1,366 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import {
+  BadgePercent,
+  BookOpen,
+  Building2,
+  Calculator,
+  Clock,
+  FileText,
+  Flame,
+  Home,
+  KeyRound,
+  Layers,
+  MapPin,
+  Phone,
+  Ruler,
+  ShieldCheck,
+  Truck,
+  Users,
+  Waves,
+  Wrench,
+} from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { asset } from "@/lib/basePath";
-import { CONTACT, FEATURED, RANGES } from "@/content/site";
-import { Arrow } from "@/components/ui";
+import { CONTACT, GROUPS, PRODUCTS } from "@/content/site";
+import { Arrow, EASE } from "@/components/ui";
 
-const LINKS = [
-  { label: "Heat pumps", href: "#ranges" },
-  { label: "Underfloor", href: "#ranges" },
-  { label: "Radiators", href: "#ranges" },
-  { label: "Trade", href: "#trade" },
-  { label: "Design & quote", href: "#design" },
-  { label: "Contact", href: "#contact" },
+type LinkItem = { icon: typeof Flame; title: string; sub: string; href: string };
+
+const SYSTEMS: LinkItem[] = [
+  { icon: Flame, title: "Heat pump systems", sub: "Air-to-water heating, cooling and hot water", href: "#system" },
+  { icon: Waves, title: "Underfloor heating", sub: "Slab and floor systems, manifolds and controls", href: "#system" },
+  { icon: Layers, title: "Radiator systems", sub: "Panel, designer and towel rail circuits", href: "#system" },
+  { icon: Building2, title: "Commercial hydronics", sub: "Larger plant, buffer tanks and exchangers", href: "#system" },
 ];
 
-function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {
+const TRADE: LinkItem[] = [
+  { icon: KeyRound, title: "Open a trade account", sub: "Trade pricing on the full range", href: "#trade" },
+  { icon: FileText, title: "Price list", sub: "The current trade price list", href: "#trade" },
+  { icon: BadgePercent, title: "Trade portal", sub: "Order, quote and reorder online", href: "#trade" },
+  { icon: Clock, title: "Early pick-ups", sub: "Trade counter opens 6:30am", href: "#contact" },
+];
+
+const RESOURCES: LinkItem[] = [
+  { icon: Ruler, title: "Design & quote service", sub: "Send plans, get a sized parts list", href: "#design" },
+  { icon: Calculator, title: "Calculators", sub: "Underfloor and radiator sizing", href: "#design" },
+  { icon: BookOpen, title: "Learning hub", sub: "How hydronic heating works", href: "#system" },
+  { icon: ShieldCheck, title: "Warranty registration", sub: "Register a boiler or heat pump", href: "#contact" },
+];
+
+const COMPANY: LinkItem[] = [
+  { icon: Users, title: "About us", sub: "Hydronics only, from Carrum Downs", href: "#trade" },
+  { icon: Truck, title: "Delivery", sub: "Shipped Australia wide", href: "#contact" },
+  { icon: MapPin, title: "Visit the warehouse", sub: `${CONTACT.address}, ${CONTACT.suburb}`, href: "#contact" },
+  { icon: Phone, title: "Contact", sub: CONTACT.phone, href: "#contact" },
+];
+
+function LinkGrid({ items, onNav }: { items: LinkItem[]; onNav: () => void }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_minmax(240px,300px)]">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-        {[...FEATURED, ...RANGES].map((r) => (
-          <a
-            key={r.slug}
-            href="#ranges"
-            onClick={onNavigate}
-            className="group/c flex items-center gap-3 rounded-xl border border-transparent p-2 transition-colors duration-200 hover:border-line hover:bg-paper"
-          >
-            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-[10px] border border-line bg-white p-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset(r.img)} alt="" className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover/c:scale-110" />
-            </span>
-            <span className="text-[14px] font-medium tracking-[-0.01em]">{r.name}</span>
-          </a>
-        ))}
-      </div>
-      <a
-        href="#contact"
-        onClick={onNavigate}
-        className="grain hero-bg group relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 text-white"
-      >
-        <div className="relative z-[2]">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-bright">
-            Not sure what you need?
-          </p>
-          <p className="text-[17px] font-semibold leading-snug tracking-[-0.02em]">
-            Send us the plans. We&apos;ll size the system and quote every part.
-          </p>
-        </div>
-        <span className="relative z-[2] mt-8 inline-flex items-center gap-2 text-[14px] font-medium">
-          Request a design & quote <Arrow />
-        </span>
-      </a>
+    <div className="grid grid-cols-2 gap-1">
+      {items.map((l) => (
+        <a key={l.title} href={l.href} onClick={onNav} className="group flex gap-4 rounded-2xl p-4 transition-colors duration-300 hover:bg-paper">
+          <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-brand-soft text-brand transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110">
+            <l.icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
+          </span>
+          <span>
+            <span className="block text-[15px] font-semibold tracking-[-0.01em]">{l.title}</span>
+            <span className="mt-0.5 block text-[13.5px] leading-snug text-mute">{l.sub}</span>
+          </span>
+        </a>
+      ))}
     </div>
   );
 }
 
+function Feature({ img, kicker, title, cta, href, onNav }: { img: string; kicker: string; title: string; cta: string; href: string; onNav: () => void }) {
+  return (
+    <a href={href} onClick={onNav} className="group relative flex flex-col overflow-hidden rounded-2xl bg-paper p-6">
+      <span className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-brand">{kicker}</span>
+      <span className="font-display mt-2 text-[20px] font-semibold leading-tight tracking-[-0.02em]">{title}</span>
+      <span className="relative my-4 flex h-[130px] items-center justify-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset(img)} alt="" className="max-h-full max-w-[80%] object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
+      </span>
+      <span className="inline-flex items-center gap-2 text-[14px] font-semibold">
+        {cta} <Arrow />
+      </span>
+    </a>
+  );
+}
+
+const MENUS: { key: string; label: string; render: (onNav: () => void) => ReactNode }[] = [
+  {
+    key: "products",
+    label: "Products",
+    render: (onNav) => (
+      <div className="grid grid-cols-[1fr_1fr_1fr_1fr_260px] gap-8">
+        {GROUPS.map((g) => (
+          <div key={g.key}>
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-mute">{g.name}</p>
+            <ul className="mt-3 space-y-0.5">
+              {g.items.map((it) => (
+                <li key={it.slug}>
+                  <a href="#catalogue" onClick={onNav} className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-paper">
+                    <span className="flex h-9 w-9 flex-none items-center justify-center">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={asset(it.img)} alt="" className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-110" />
+                    </span>
+                    <span className="text-[14.5px] font-medium">{it.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <Feature img={PRODUCTS.packages.img} kicker="Start here" title="Not sure what you need?" cta="Get a system designed" href="#design" onNav={onNav} />
+      </div>
+    ),
+  },
+  {
+    key: "systems",
+    label: "Systems",
+    render: (onNav) => (
+      <div className="grid grid-cols-[1fr_300px] gap-8">
+        <LinkGrid items={SYSTEMS} onNav={onNav} />
+        <Feature img={PRODUCTS.heatPumps.img} kicker="Most asked about" title="Heat pump hydronics" cta="See how it fits together" href="#system" onNav={onNav} />
+      </div>
+    ),
+  },
+  {
+    key: "trade",
+    label: "Trade",
+    render: (onNav) => (
+      <div className="grid grid-cols-[1fr_300px] gap-8">
+        <LinkGrid items={TRADE} onNav={onNav} />
+        <div className="flex flex-col justify-between rounded-2xl bg-ink p-6 text-white">
+          <div>
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white/50">Trade counter</p>
+            <p className="font-display mt-2 text-[20px] font-semibold leading-tight">Pick up from 6:30am, Monday to Friday.</p>
+          </div>
+          <a href="#trade" onClick={onNav} className="group mt-6 inline-flex items-center gap-2 text-[14px] font-semibold">
+            Open an account <Arrow />
+          </a>
+        </div>
+      </div>
+    ),
+  },
+  {
+    key: "resources",
+    label: "Resources",
+    render: (onNav) => (
+      <div className="grid grid-cols-[1fr_300px] gap-8">
+        <LinkGrid items={RESOURCES} onNav={onNav} />
+        <Feature img={PRODUCTS.underfloor.img} kicker="Free service" title="Send us your plans" cta="Request a design" href="#design" onNav={onNav} />
+      </div>
+    ),
+  },
+  {
+    key: "company",
+    label: "Company",
+    render: (onNav) => (
+      <div className="grid grid-cols-[1fr_300px] gap-8">
+        <LinkGrid items={COMPANY} onNav={onNav} />
+        <div className="rounded-2xl bg-paper p-6">
+          <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-mute">Office hours</p>
+          {CONTACT.office.map(([d, h]) => (
+            <p key={d} className="mt-3 flex justify-between text-[14px]">
+              <span className="text-mute">{d}</span>
+              <span className="font-medium">{h}</span>
+            </p>
+          ))}
+          <a href={CONTACT.phoneHref} className="font-display mt-6 block text-[22px] font-semibold tracking-[-0.02em] hover:text-brand">
+            {CONTACT.phone}
+          </a>
+        </div>
+      </div>
+    ),
+  },
+];
+
 export function Header() {
-  const [open, setOpen] = useState(false);
-  const [mega, setMega] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+  const [mobile, setMobile] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const on = () => setScrolled(window.scrollY > 10);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-  }, [open]);
+    document.documentElement.style.overflow = mobile ? "hidden" : "";
+  }, [mobile]);
 
-  const show = () => {
+  const open = (k: string) => {
     if (timer.current) clearTimeout(timer.current);
-    setMega(true);
+    setActive(k);
   };
-  const hide = () => {
+  const close = () => {
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setMega(false), 140);
+    timer.current = setTimeout(() => setActive(null), 160);
   };
+  const shut = () => setActive(null);
+  const menu = MENUS.find((m) => m.key === active);
 
   return (
     <>
-      <header
-        className={`sticky top-0 z-[100] border-b bg-paper/90 backdrop-blur-md transition-colors duration-200 ${
-          scrolled ? "border-line" : "border-transparent"
-        }`}
-        onMouseLeave={hide}
-      >
-        <nav className="grid h-[64px] grid-cols-[1fr_auto_1fr] items-center px-3 xl:flex xl:justify-between xl:gap-5 xl:px-5">
-          <button
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="relative h-10 w-10 justify-self-start xl:hidden"
-          >
-            <motion.span
-              className="absolute left-2 right-2 h-[2px] bg-ink"
-              animate={open ? { top: 20, rotate: 45 } : { top: 14, rotate: 0 }}
-              transition={{ duration: 0.3 }}
-            />
-            <motion.span
-              className="absolute left-2 right-2 h-[2px] bg-ink"
-              animate={open ? { top: 20, rotate: -45 } : { top: 24, rotate: 0 }}
-              transition={{ duration: 0.3 }}
-            />
-          </button>
-
-          <a href="#top" aria-label="Australian Hydronics home" className="flex items-center gap-2.5 justify-self-center xl:justify-self-start">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset("/img/logo-mark.webp")} alt="" className="h-[30px] w-auto sm:h-[40px]" />
-            <span className="leading-none">
-              <span className="block text-[8.5px] font-semibold uppercase tracking-[0.2em] text-grey sm:text-[10px]">Australian</span>
-              <span className="block text-[14px] font-bold uppercase tracking-[0.02em] sm:text-[17px]">Hydronics</span>
-            </span>
-          </a>
-
-          <div className="hidden items-center gap-6 xl:flex">
-            <button
-              onMouseEnter={show}
-              onFocus={show}
-              onClick={() => setMega((v) => !v)}
-              aria-expanded={mega}
-              className={`flex items-center gap-1.5 text-[14.5px] font-medium transition-opacity ${
-                mega ? "opacity-100" : "opacity-85 hover:opacity-100"
-              }`}
-            >
-              Products
-              <svg
-                viewBox="0 0 24 24"
-                className={`h-3 w-3 transition-transform duration-300 ${mega ? "rotate-180" : ""}`}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-            {LINKS.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                onMouseEnter={() => setMega(false)}
-                className="whitespace-nowrap text-[14.5px] font-medium opacity-85 transition-opacity hover:opacity-100"
-              >
-                {l.label}
-              </a>
-            ))}
-          </div>
-
-          <div className="flex items-center justify-end gap-2 justify-self-end sm:gap-4">
-            <a href={CONTACT.phoneHref} className="hidden text-[14.5px] font-semibold tracking-[-0.01em] lg:inline">
-              {CONTACT.phone}
-            </a>
-            <a
-              href="#contact"
-              className="neu-btn-dark group inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-[12.5px] sm:px-4 sm:py-2.5 sm:text-[13.5px] font-semibold text-white hover:bg-brand sm:px-5"
-            >
-              Get a quote
-              <Arrow className="hidden h-3.5 w-3.5 sm:block" />
-            </a>
-          </div>
-        </nav>
-
-        <AnimatePresence>
-          {mega && (
-            <motion.div
-              key="mega"
-              onMouseEnter={show}
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-0 top-full hidden border-b border-line bg-white xl:block"
-            >
-              <div className="mx-auto max-w-[1400px] px-10 py-8">
-                <ProductsPanel onNavigate={() => setMega(false)} />
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
-
+      {/* Dim the page under an open menu. */}
       <AnimatePresence>
-        {open && (
+        {active && (
           <motion.div
-            key="drawer"
+            key="scrim"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-x-0 bottom-0 top-[64px] z-[99] overflow-y-auto bg-paper px-5 pb-10 pt-4 xl:hidden"
-          >
-            <nav className="flex flex-col">
-              {[{ label: "Products", href: "#ranges" }, ...LINKS].map((l, i) => (
-                <motion.a
-                  key={l.label}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.04 * i, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex items-center justify-between border-b border-line py-4 text-[22px] font-medium tracking-[-0.03em]"
-                >
-                  {l.label}
-                  <Arrow className="h-5 w-5 text-grey" />
-                </motion.a>
-              ))}
-            </nav>
-            <a
-              href={CONTACT.phoneHref}
-              className="mt-8 flex items-center justify-center rounded-full border border-line bg-white py-3.5 text-[15px] font-semibold"
-            >
-              Call {CONTACT.phone}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-[90] hidden bg-ink/20 backdrop-blur-[2px] lg:block"
+          />
+        )}
+      </AnimatePresence>
+
+      <header className="fixed inset-x-0 top-0 z-[100] px-3 pt-3" onMouseLeave={close}>
+        <div
+          className={`mx-auto max-w-[1360px] rounded-[22px] border transition-all duration-500 ${
+            scrolled || active ? "border-line bg-white/95 shadow-[0_10px_40px_-20px_rgba(15,26,22,0.25)] backdrop-blur-xl" : "border-transparent bg-transparent"
+          }`}
+        >
+          <nav className="flex h-[64px] items-center justify-between gap-4 pl-4 pr-2.5">
+            <a href="#top" aria-label="Australian Hydronics home" className="flex items-center gap-2.5" onMouseEnter={close}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset("/img/logo-mark.webp")} alt="" className="h-[34px] w-auto" />
+              <span className="font-display leading-[0.95]">
+                <span className="block text-[9px] font-semibold uppercase tracking-[0.28em] text-mute">Australian</span>
+                <span className="block text-[17px] font-bold uppercase tracking-[0.01em]">Hydronics</span>
+              </span>
             </a>
+
+            <div className="hidden items-center lg:flex">
+              {MENUS.map((m) => (
+                <button
+                  key={m.key}
+                  onMouseEnter={() => open(m.key)}
+                  onFocus={() => open(m.key)}
+                  onClick={() => setActive(active === m.key ? null : m.key)}
+                  aria-expanded={active === m.key}
+                  className="relative flex items-center gap-1 rounded-full px-4 py-2 text-[14.5px] font-medium"
+                >
+                  {active === m.key && (
+                    <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-paper" transition={{ type: "spring", bounce: 0.15, duration: 0.5 }} />
+                  )}
+                  <span className="relative">{m.label}</span>
+                  <svg viewBox="0 0 24 24" className={`relative h-3 w-3 transition-transform duration-300 ${active === m.key ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2" onMouseEnter={close}>
+              <a href={CONTACT.phoneHref} className="hidden items-center gap-2 rounded-full px-3 py-2 text-[14.5px] font-semibold xl:flex">
+                <Phone className="h-4 w-4 text-brand" /> {CONTACT.phone}
+              </a>
+              <a href="#contact" className="group hidden items-center gap-2 rounded-full bg-ink px-5 py-3 text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-brand sm:inline-flex">
+                Get a quote <Arrow className="h-3.5 w-3.5" />
+              </a>
+              <button
+                aria-label={mobile ? "Close menu" : "Open menu"}
+                onClick={() => setMobile((v) => !v)}
+                className="relative flex h-11 w-11 items-center justify-center rounded-full bg-ink lg:hidden"
+              >
+                <motion.span className="absolute h-[2px] w-[18px] rounded bg-white" animate={mobile ? { rotate: 45, y: 0 } : { rotate: 0, y: -4 }} />
+                <motion.span className="absolute h-[2px] w-[18px] rounded bg-white" animate={mobile ? { rotate: -45, y: 0 } : { rotate: 0, y: 4 }} />
+              </button>
+            </div>
+          </nav>
+
+          {/* Desktop mega menu: one panel that changes height smoothly as you move between menus. */}
+          <AnimatePresence>
+            {menu && (
+              <motion.div
+                key="mega"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.45, ease: EASE }}
+                className="hidden overflow-hidden lg:block"
+                onMouseEnter={() => open(menu.key)}
+              >
+                <div className="border-t border-line px-6 pb-6 pt-6">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={menu.key}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.25, ease: EASE }}
+                    >
+                      {menu.render(shut)}
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </header>
+
+      {/* Mobile: full-screen sheet, each menu an accordion. */}
+      <AnimatePresence>
+        {mobile && (
+          <motion.div
+            key="sheet"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.35, ease: EASE }}
+            className="fixed inset-x-3 bottom-3 top-[84px] z-[99] overflow-y-auto rounded-[22px] border border-line bg-white p-5 lg:hidden"
+            data-lenis-prevent
+          >
+            {[
+              { key: "products", label: "Products", items: GROUPS.flatMap((g) => g.items).map((i) => ({ title: i.name, href: "#catalogue" })) },
+              { key: "systems", label: "Systems", items: SYSTEMS },
+              { key: "trade", label: "Trade", items: TRADE },
+              { key: "resources", label: "Resources", items: RESOURCES },
+              { key: "company", label: "Company", items: COMPANY },
+            ].map((m) => (
+              <div key={m.key} className="border-b border-line">
+                <button onClick={() => setMobileOpen(mobileOpen === m.key ? null : m.key)} className="font-display flex w-full items-center justify-between py-4 text-[22px] font-semibold tracking-[-0.02em]">
+                  {m.label}
+                  <motion.span animate={{ rotate: mobileOpen === m.key ? 45 : 0 }} className="text-[26px] font-light text-mute">+</motion.span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {mobileOpen === m.key && (
+                    <motion.ul initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.35, ease: EASE }} className="overflow-hidden">
+                      {m.items.map((i) => (
+                        <li key={i.title}>
+                          <a href={i.href} onClick={() => setMobile(false)} className="block py-2 text-[16px] text-ink-2">
+                            {i.title}
+                          </a>
+                        </li>
+                      ))}
+                      <li className="h-3" />
+                    </motion.ul>
+                  )}
+                </AnimatePresence>
+              </div>
+            ))}
+            <div className="mt-6 grid gap-2">
+              <a href="#contact" onClick={() => setMobile(false)} className="rounded-full bg-ink py-4 text-center text-[15px] font-semibold text-white">
+                Get a quote
+              </a>
+              <a href={CONTACT.phoneHref} className="flex items-center justify-center gap-2 rounded-full border border-line py-4 text-[15px] font-semibold">
+                <Phone className="h-4 w-4 text-brand" /> {CONTACT.phone}
+              </a>
+            </div>
+            <p className="mt-6 flex items-center gap-2 text-[13px] text-mute">
+              <Home className="h-3.5 w-3.5" /> Supply only, for trade and homeowners <Wrench className="h-3.5 w-3.5" />
+            </p>
           </motion.div>
         )}
       </AnimatePresence>

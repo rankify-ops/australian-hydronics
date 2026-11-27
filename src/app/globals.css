@@ -1,77 +1,99 @@
 @import "tailwindcss";
 
 /*
- * Same system as rankify.com.au: paper ground, ink type, one brand green,
- * soft-UI cards, an inset rounded dark hero with grain. The green is sampled
- * from the Australian Hydronics logo (#007838).
+ * Australian Hydronics.
+ * Warm paper, deep ink, the logo's green as the only brand colour, and one
+ * signature: the flow-and-return gradient (warm out, cool back) that every
+ * hydronic loop runs on. It appears in thin lines only, never as a fill.
  */
 :root {
+  --paper: #f4f2ed;
+  --paper-2: #ebe8e1;
+  --card: #ffffff;
+  --ink: #0f1a16;
+  --ink-2: #3b4641;
+  --mute: #6b736f;
+  --line: #e0ddd5;
   --brand: #007838;
-  /* Brand green lifted for use on the dark sections. */
-  --brand-bright: #2fbf6a;
-  /* Brand green as text on paper/white: 5.3:1 on white. */
-  --brand-text: #006a31;
-  --deep: #03140b;
-  --ink: #0a0a0a;
-  --paper: #f5f5f5;
-  --line: #e7e7e7;
-  --grey: #6e6e6e;
-  /* Warm accent for "heat" moments only: the hero glow, the warmth dot. */
-  --heat: #ff7a3d;
-
-  --neu-shadow: 0 6px 24px rgba(0, 0, 0, 0.045), 0 2px 8px rgba(0, 0, 0, 0.03),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.02);
-  --neu-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.07), 0 4px 12px rgba(0, 0, 0, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.02);
+  --brand-ink: #00602d;
+  --brand-soft: #e3efe7;
+  --flow: #e8643a;
+  --return: #3a8fe8;
 }
 
 @theme inline {
-  --color-brand: var(--brand);
-  --color-brand-bright: var(--brand-bright);
-  --color-brand-text: var(--brand-text);
-  --color-deep: var(--deep);
-  --color-ink: var(--ink);
   --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-mute: var(--mute);
   --color-line: var(--line);
-  --color-grey: var(--grey);
-  --color-heat: var(--heat);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-flow: var(--flow);
+  --color-return: var(--return);
   --font-sans: var(--font-inter);
+  --font-display: var(--font-archivo);
 }
 
 html {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* Turned on after load (see SmoothScroll.tsx) so reloads don't animate the
-   scroll restoration and land in the wrong place. */
-html.smooth-scroll {
-  scroll-behavior: smooth;
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-inter), "Inter", sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.grain {
-  position: relative;
-  isolation: isolate;
+.font-display {
+  font-family: var(--font-archivo), var(--font-inter), sans-serif;
+  font-stretch: 112%;
 }
 
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.35;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+::selection {
+  background: var(--brand);
+  color: #fff;
 }
 
-.hero-bg {
-  background: radial-gradient(120% 140% at 20% 0%, #0b3a20 0%, var(--deep) 48%, #010805 100%);
+/* The signature line: flow (warm) into return (cool). */
+.flow-line {
+  background: linear-gradient(90deg, var(--flow), #f0a36b 40%, #8fb9e8 60%, var(--return));
+}
+
+/* Moving dashes for the system diagram's pipes. */
+@keyframes pipe {
+  to {
+    background-position: 40px 0;
+  }
+}
+.pipe-flow,
+.pipe-return {
+  background-size: 40px 2px;
+  animation: pipe 1.6s linear infinite;
+}
+.pipe-flow {
+  background-image: linear-gradient(90deg, var(--flow) 0 55%, transparent 55% 100%);
+}
+.pipe-return {
+  background-image: linear-gradient(90deg, var(--return) 0 55%, transparent 55% 100%);
+  animation-direction: reverse;
 }
 
 @keyframes marquee {
@@ -80,76 +102,25 @@ body {
   }
 }
 
-@keyframes float-soft {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
-  }
-  50% {
-    transform: translate3d(0, -14px, 0) rotate(var(--r, 0deg));
-  }
-}
-
-.float-soft {
-  animation: float-soft 7s ease-in-out infinite;
-}
-
-/* Slow breathing glow behind the hero products: the "heat". */
-@keyframes glow {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.08);
-  }
-}
-
-.glow {
-  animation: glow 9s ease-in-out infinite;
-}
-
-.neu {
-  box-shadow: var(--neu-shadow);
+.card-lift {
   transition:
-    box-shadow 0.3s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.3s ease;
 }
-
-.neu:hover {
-  box-shadow: var(--neu-shadow-hover);
-  border-color: rgba(0, 120, 56, 0.32);
-}
-
-.neu-btn-dark {
-  box-shadow:
-    0 6px 20px rgba(0, 0, 0, 0.22),
-    0 2px 6px rgba(0, 0, 0, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.25);
-  transition:
-    box-shadow 0.3s ease,
-    transform 0.3s ease,
-    background-color 0.3s ease;
-}
-
-.neu-btn-dark:hover {
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.3),
-    0 4px 12px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px -30px rgba(15, 26, 22, 0.28);
+  border-color: rgba(0, 120, 56, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.smooth-scroll {
-    scroll-behavior: auto;
-  }
-  .float-soft,
-  .glow,
+  .pipe-flow,
+  .pipe-return,
   .marquee-track {
     animation: none !important;
+  }
+  .card-lift:hover {
+    transform: none;
   }
 }

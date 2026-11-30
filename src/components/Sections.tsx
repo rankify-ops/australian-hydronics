@@ -561,9 +561,15 @@ export function Contact() {
         <div className="mx-auto max-w-[1720px] px-5 pt-16 sm:px-8">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset("/img/logo-light.webp")} alt="Australian Hydronics" className="h-24 w-auto" />
-              <p className="mt-5 max-w-[300px] text-[14.5px] text-white/55">Hydronic heating supplies for trade and homeowners. Supply only, Australia wide.</p>
+              {/* Same lockup as the header (mark + wordmark), in white, so it reads on the dark footer. */}
+              <a href="#top" aria-label="Australian Hydronics home" className="inline-flex items-center gap-3.5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={asset("/img/logo-mark.webp")} alt="" className="h-[44px] w-auto [filter:brightness(0)_invert(1)]" />
+                <span className="font-display leading-[0.95]">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.28em] text-white/60">Australian</span>
+                  <span className="block text-[22px] font-bold uppercase tracking-[0.01em] text-white">Hydronics</span>                </span>
+              </a>
+              <p className="mt-6 max-w-[300px] text-[14.5px] text-white/55">Hydronic heating supplies for trade and homeowners. Supply only, Australia wide.</p>
             </div>
             {[
               ["Products", GROUPS.map((g) => g.name)],

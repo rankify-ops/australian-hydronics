@@ -213,7 +213,7 @@ export function LiveSearch({
             exit={{ opacity: 0, y: -6, scale: 0.99 }}
             transition={{ duration: 0.22, ease: EASE }}
             className={`absolute top-[calc(100%+8px)] z-[120] overflow-hidden rounded-2xl border border-line bg-white/95 p-2 shadow-[0_30px_70px_-30px_rgba(15,26,22,0.45)] backdrop-blur-xl ${
-              hero ? "inset-x-0" : "right-0 w-[min(420px,calc(100vw-24px))]"
+              "inset-x-0"
             }`}
             data-lenis-prevent
           >

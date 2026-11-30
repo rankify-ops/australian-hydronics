@@ -245,6 +245,39 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const menusRef = useRef<HTMLDivElement>(null);
+  const rightRef = useRef<HTMLDivElement>(null);
+  const [searchBox, setSearchBox] = useState<{ left: number; width: number } | null>(null);
+  // Below 280px of room the bar is too cramped: fall back to the search icon.
+  const searchFits = !!searchBox && searchBox.width >= 280;
+
+  // Put the search bar at the true centre of the header if it fits there at a
+  // useful width; otherwise centre it in the free gap. Re-run on resize.
+  useEffect(() => {
+    const nav = navRef.current;
+    const menus = menusRef.current;
+    const right = rightRef.current;
+    if (!nav || !menus || !right) return;
+    const place = () => {
+      const n = nav.getBoundingClientRect();
+      const gap = 24;
+      const L = menus.getBoundingClientRect().right - n.left + gap;
+      const R = right.getBoundingClientRect().left - n.left - gap;
+      const centre = n.width / 2;
+      const half = Math.min(centre - L, R - centre, 280);
+      if (half * 2 >= 360) {
+        setSearchBox({ left: Math.round(centre - half), width: Math.round(half * 2) });
+      } else {
+        const width = Math.max(0, Math.min(R - L, 560));
+        setSearchBox({ left: Math.round(L + (R - L - width) / 2), width: Math.round(width) });
+      }
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    [nav, menus, right].forEach((el) => ro.observe(el));
+    return () => ro.disconnect();
+  }, []);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -298,7 +331,7 @@ export function Header() {
           }`}
         >
           {/* One row: logo far left, then the menus, search filling the middle, log in + quote far right. 20px from each edge. */}
-          <nav className="grid h-[72px] w-full grid-cols-[auto_1fr_auto] items-center gap-4 px-5 lg:grid-cols-[auto_auto_1fr_auto] lg:gap-6">
+          <nav ref={navRef} className="relative grid h-[72px] w-full grid-cols-[auto_1fr_auto] items-center gap-4 px-5 lg:grid-cols-[auto_auto_1fr_auto] lg:gap-6">
             <a href="#top" aria-label="Australian Hydronics home" className="flex flex-none items-center gap-2.5 justify-self-start" onMouseEnter={close}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={asset("/img/logo-mark.webp")} alt="" className="h-[36px] w-auto" />
@@ -308,7 +341,7 @@ export function Header() {
               </span>
             </a>
 
-            <div className="hidden flex-none items-center lg:flex">
+            <div ref={menusRef} className="hidden flex-none items-center lg:flex">
               {MENUS.map((m) => (
                 <button
                   key={m.key}
@@ -328,16 +361,28 @@ export function Header() {
                 </button>
               ))}
             </div>
-            <div className="hidden w-full max-w-[560px] justify-self-center xl:block" onMouseEnter={close}>
+            <span />
+            {/* Search: dead centre of the page when there's room, otherwise centred in
+                the gap between the menus and the right-hand buttons (see placeSearch). */}
+            <div
+              className="absolute top-1/2 hidden -translate-y-1/2 xl:block"
+              style={searchFits && searchBox ? { left: searchBox.left, width: searchBox.width } : { visibility: "hidden", pointerEvents: "none" }}
+              onMouseEnter={close}
+            >
               <LiveSearch hotkey placeholder="Search radiators, heat pumps, valves…" />
             </div>
-            <span className="xl:hidden" />
 
-            <div className="flex items-center justify-end gap-2 justify-self-end" onMouseEnter={close}>
+            <div ref={rightRef} className="flex items-center justify-end gap-2 justify-self-end" onMouseEnter={close}>
+              <a href={CONTACT.phoneHref} aria-label={`Call ${CONTACT.phone}`} className="hidden h-11 w-11 flex-none items-center justify-center rounded-full bg-ink/[0.05] transition-colors hover:bg-ink/10 lg:flex 2xl:hidden">
+                <Phone className="h-[18px] w-[18px] text-brand" />
+              </a>
+              <a href={CONTACT.phoneHref} className="hidden flex-none items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-semibold 2xl:flex">
+                <Phone className="h-4 w-4 text-brand" /> {CONTACT.phone}
+              </a>
               <button
                 aria-label="Search"
                 onClick={() => setSearchOpen((v) => !v)}
-                className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-ink/[0.05] xl:hidden"
+                className={`flex h-11 w-11 flex-none items-center justify-center rounded-full bg-ink/[0.05] ${searchFits ? "xl:hidden" : ""}`}
               >
                 <SearchIcon className="h-[18px] w-[18px]" />
               </button>
@@ -360,7 +405,7 @@ export function Header() {
           {/* Mobile search row */}
           <AnimatePresence initial={false}>
             {searchOpen && (
-              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }} className="xl:hidden">
+              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }} className={searchFits ? "xl:hidden" : ""}>
                 <div className="mx-auto max-w-[720px] px-5 pb-3">
                   <LiveSearch placeholder="Search products, trade, help…" />
                 </div>

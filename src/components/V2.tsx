@@ -144,14 +144,22 @@ export function TradeBand() {
           </Reveal>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
+          {/* The glass card animates itself (fade + slide, no filter). Wrapping it in
+              Reveal faded/blurred its parent, which switches backdrop-filter off until
+              the animation ends, so the frost popped in late. */}
           {items.map((x, i) => (
-            <Reveal key={x.t} delay={0.1 + i * 0.06}>
-              <div className="glass-dark h-full rounded-2xl p-6">
-                <x.icon className="h-5 w-5 text-white" strokeWidth={1.8} />
-                <p className="font-display mt-5 text-[19px] font-semibold">{x.t}</p>
-                <p className="mt-1 text-[14.5px] text-white/65">{x.s}</p>
-              </div>
-            </Reveal>
+            <motion.div
+              key={x.t}
+              className="glass-dark h-full rounded-2xl p-6"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, delay: 0.1 + i * 0.06, ease: EASE }}
+            >
+              <x.icon className="h-5 w-5 text-white" strokeWidth={1.8} />
+              <p className="font-display mt-5 text-[19px] font-semibold">{x.t}</p>
+              <p className="mt-1 text-[14.5px] text-white/65">{x.s}</p>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -172,7 +180,7 @@ export function DesignSplit() {
   return (
     <section id="design" className="mx-auto max-w-[1720px] px-5 py-20 sm:px-8 sm:py-28">
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <Reveal className="relative">
+        <div className="relative">
           <div className="card-shadow relative h-[420px] overflow-hidden rounded-[28px] sm:h-[560px] lg:h-full lg:min-h-[620px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={asset("/img/photos/manifold.webp")} alt="Underfloor heating manifold" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
@@ -198,7 +206,7 @@ export function DesignSplit() {
             </ul>
             <div className="flow-line mt-4 h-[2px] rounded-full" />
           </motion.div>
-        </Reveal>
+        </div>
 
         <div className="flex flex-col justify-center">
           <Heading num="05" label="Design & quote" title="Send us the plans. We'll do the maths." sub="Building or renovating? Our team sizes hydronic systems every day, for homeowners and installers alike. You get a parts list built for the house." />

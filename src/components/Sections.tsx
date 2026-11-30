@@ -39,7 +39,7 @@ export function SystemDiagram() {
             dark
             num="02"
             label="How it fits together"
-            title="Whatever heats it, the loop is the same."
+            title="Every heat source, designed to work as one system."
           />
           <Reveal delay={0.2}>
             <div className="flex flex-col items-start gap-4 lg:items-end">

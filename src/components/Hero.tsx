@@ -73,6 +73,8 @@ export function Hero() {
         className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,14,11,0.78)_0%,rgba(8,14,11,0.55)_32%,rgba(8,14,11,0.15)_58%,rgba(8,14,11,0)_75%)] max-lg:bg-[linear-gradient(180deg,rgba(8,14,11,0.1)_0%,rgba(8,14,11,0.6)_45%,rgba(8,14,11,0.8)_100%)]"
       />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-[30%] bg-[linear-gradient(0deg,rgba(8,14,11,0.55),transparent)]" />
+      {/* Soft shade along the top so the white header text reads over bright rooms. */}
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[220px] bg-[linear-gradient(180deg,rgba(8,14,11,0.5),rgba(8,14,11,0.2)_55%,transparent)]" />
 
       <div className="mx-auto flex w-full max-w-[1720px] flex-1 flex-col justify-center px-5 pb-10 pt-[120px] sm:px-8 lg:pt-[110px]">
         <div className="max-w-[920px] [text-shadow:0_1px_24px_rgba(0,0,0,0.25)]">

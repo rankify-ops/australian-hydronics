@@ -241,7 +241,7 @@ function LoginMenu() {
 
 /** Dark frosted header (white text) while over the hero, light once past it.
  *  Set to false to go back to the light header everywhere. */
-const DARK_OVER_HERO = false;
+const DARK_OVER_HERO = true;
 
 export function Header() {
   const [active, setActive] = useState<string | null>(null);

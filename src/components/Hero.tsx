@@ -32,7 +32,7 @@ const SLIDES: Slide[] = [
 
 const QUICK = ["Radiators", "Underfloor", "Heat pumps", "Gas boilers", "Towel rails", "Valves & pumps"];
 const SLIDE_MS = 7000;
-const WORDS = ["Quiet,", "even", "warmth", "in", "every", "room."];
+const LINES = [["Quiet,", "even", "warmth"], ["in", "every", "room."]];
 
 export function Hero() {
   const [i, setI] = useState(0);
@@ -88,17 +88,22 @@ export function Hero() {
             Hydronic heating supplies · Australia wide
           </motion.p>
 
-          <h1 className="font-display mt-6 text-[clamp(44px,5.6vw,86px)] font-semibold leading-[0.95] tracking-[-0.04em]">
-            {WORDS.map((w, k) => (
-              <span key={w} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-                <motion.span
-                  className="mr-[0.22em] inline-block"
-                  initial={{ y: "105%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.9, delay: 0.15 + k * 0.06, ease: EASE }}
-                >
-                  {w}
-                </motion.span>
+          <h1 className="font-display mt-6 text-[clamp(32px,8.4vw,56px)] font-semibold leading-[0.95] lg:text-[clamp(44px,5.6vw,86px)] tracking-[-0.04em]">
+            {/* Always two lines: "Quiet, even warmth" / "in every room." */}
+            {LINES.map((line, li) => (
+              <span key={li} className="block whitespace-nowrap">
+                {line.map((w, wi) => (
+                  <span key={w} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                    <motion.span
+                      className="mr-[0.22em] inline-block"
+                      initial={{ y: "105%" }}
+                      animate={{ y: 0 }}
+                      transition={{ duration: 0.9, delay: 0.15 + (li * 3 + wi) * 0.06, ease: EASE }}
+                    >
+                      {w}
+                    </motion.span>
+                  </span>
+                ))}
               </span>
             ))}
           </h1>

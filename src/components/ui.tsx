@@ -29,7 +29,9 @@ export function useInView<T extends Element>(threshold = 0.15) {
 
 const v: Variants = {
   hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)" },
+  // Clear the filter (and transform) once revealed: any filter left on an
+  // ancestor, even blur(0px), stops backdrop-filter glass inside from working.
+  show: { opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none", transform: "none" } },
 };
 
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {

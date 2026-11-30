@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, CornerDownLeft, Search as SearchIcon, X } from "lucide-react";
+import { ArrowUpRight, Search as SearchIcon, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { asset } from "@/lib/basePath";
 import { GROUPS } from "@/content/site";
@@ -165,7 +165,7 @@ export function LiveSearch({
             </span>
             <span className="block text-[12.5px] text-mute">{h.sub}</span>
           </span>
-          {sel === i && <CornerDownLeft className="h-3.5 w-3.5 flex-none text-mute" />}
+          
         </a>
       </li>
     );
@@ -175,8 +175,8 @@ export function LiveSearch({
     <div ref={wrap} className="relative w-full">
       <label
         className={`flex items-center gap-2.5 border transition-all duration-300 ${
-          hero ? "rounded-2xl bg-white px-5 py-4" : "rounded-full bg-ink/[0.04] px-4 py-2.5"
-        } ${open ? (hero ? "border-ink/30 shadow-[0_20px_50px_-24px_rgba(15,26,22,0.35)]" : "border-ink/20 bg-white") : hero ? "border-line" : "border-transparent hover:bg-ink/[0.07]"}`}
+          hero ? "rounded-2xl bg-white px-5 py-4" : "glass-chip rounded-full px-4 py-2.5"
+        } ${open ? (hero ? "border-ink/30 shadow-[0_20px_50px_-24px_rgba(15,26,22,0.35)]" : "border-ink/20 bg-white") : hero ? "border-line" : ""}`}
       >
         <SearchIcon className={`flex-none text-mute ${hero ? "h-5 w-5" : "h-4 w-4"}`} />
         <input
@@ -201,7 +201,7 @@ export function LiveSearch({
             <X className="h-4 w-4" />
           </button>
         ) : (
-          hotkey && <kbd className="hidden flex-none rounded-md border border-line bg-white px-1.5 py-0.5 text-[11px] font-medium text-mute xl:block">/</kbd>
+          null
         )}
       </label>
 
@@ -212,7 +212,7 @@ export function LiveSearch({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.99 }}
             transition={{ duration: 0.22, ease: EASE }}
-            className={`absolute top-[calc(100%+8px)] z-[120] overflow-hidden rounded-2xl border border-line bg-white/95 p-2 shadow-[0_30px_70px_-30px_rgba(15,26,22,0.45)] backdrop-blur-xl ${
+            className={`absolute top-[calc(100%+8px)] z-[120] overflow-hidden rounded-2xl border border-line bg-white/95 p-2 text-ink shadow-[0_30px_70px_-30px_rgba(15,26,22,0.45)] backdrop-blur-xl ${
               "inset-x-0"
             }`}
             data-lenis-prevent
@@ -228,11 +228,6 @@ export function LiveSearch({
               {pages.length > 0 && <li className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-mute">Trade & help</li>}
               {pages.map((h, i) => row(h, products.length + i))}
             </ul>
-            <div className="mt-1 hidden items-center gap-4 border-t border-line px-3 pb-1 pt-2.5 text-[11.5px] text-mute sm:flex">
-              <span>↑↓ to move</span>
-              <span>↵ to open</span>
-              <span>esc to close</span>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>

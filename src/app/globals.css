@@ -124,3 +124,136 @@ body {
     transform: none;
   }
 }
+
+/* Header glass: heavy blur + saturation so colour from the page glows
+   through, a soft top-down sheen, and a bright 1px highlight on the top
+   edge like the lip of a pane of glass. */
+.glass-bar {
+  position: relative;
+  -webkit-backdrop-filter: blur(28px) saturate(1.9) brightness(1.06);
+  backdrop-filter: blur(28px) saturate(1.9) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+    0 12px 40px -24px rgba(15, 26, 22, 0.3);
+}
+.glass-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.08) 60%, rgba(255, 255, 255, 0) 100%);
+}
+.glass-bar > * {
+  position: relative;
+}
+/* Controls inside the bar: lighter glass chips, not flat grey. */
+.glass-chip {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 10px -4px rgba(15, 26, 22, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.glass-chip:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* Dark glass, for cards sitting on photos (trade band). */
+.glass-dark {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 20px 50px -24px rgba(0, 0, 0, 0.55);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+.glass-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0) 100%);
+}
+.glass-dark > * {
+  position: relative;
+}
+.glass-dark:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Solid cards: a soft, layered drop shadow so they lift off the page. */
+.card-shadow {
+  box-shadow:
+    0 1px 2px rgba(15, 26, 22, 0.04),
+    0 4px 12px -4px rgba(15, 26, 22, 0.06),
+    0 18px 40px -20px rgba(15, 26, 22, 0.22);
+}
+
+/* ── Header tone ────────────────────────────────────────────────────────
+   data-tone="dark": while the bar sits over the hero photo. Same frost as
+   the hero's bottom bar: 10% white, heavy blur, clean white hairline, white
+   type. data-tone="light" (default): the light glass with dark type. */
+header[data-tone="dark"] .glass-bar {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(40px) saturate(1.5);
+  backdrop-filter: blur(40px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+header[data-tone="dark"] .glass-bar::before {
+  opacity: 0;
+}
+.glass-bar::before {
+  transition: opacity 0.5s ease;
+}
+header[data-tone="dark"] .hdr-ink {
+  color: #fff;
+}
+header[data-tone="dark"] .hdr-mute {
+  color: rgba(255, 255, 255, 0.7);
+}
+header[data-tone="dark"] .hdr-brand {
+  color: #fff;
+}
+header[data-tone="dark"] .hdr-pill {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+header[data-tone="dark"] .hdr-quote {
+  background-color: #fff;
+  color: var(--ink);
+}
+header[data-tone="dark"] .glass-chip {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+header[data-tone="dark"] .glass-chip:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+header[data-tone="dark"] .glass-chip svg {
+  color: rgba(255, 255, 255, 0.8);
+}
+header[data-tone="dark"] .glass-chip input {
+  color: #fff;
+}
+header[data-tone="dark"] .glass-chip input::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+header .glass-bar,
+header .glass-chip,
+header .hdr-ink,
+header .hdr-mute,
+header .hdr-quote {
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    color 0.45s ease,
+    box-shadow 0.45s ease;
+}

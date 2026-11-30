@@ -32,7 +32,7 @@ export function RangeTiles() {
       <div className="mt-12 grid auto-rows-[260px] gap-3 sm:grid-cols-2 lg:auto-rows-[300px] lg:grid-cols-4">
         {TILES.map((t, i) => (
           <Reveal key={t.name} delay={i * 0.06} className={t.cls}>
-            <a href="#catalogue" className="group relative flex h-full overflow-hidden rounded-[22px] bg-paper-2">
+            <a href="#catalogue" className="card-shadow group relative flex h-full overflow-hidden rounded-[22px] bg-paper-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={asset(t.img)}
@@ -79,7 +79,7 @@ export function CatalogueIndex() {
   return (
     <section id="catalogue" className="border-y border-line bg-white">
       <div className="mx-auto max-w-[1720px] px-5 py-20 sm:px-8 sm:py-28">
-        <Heading num="03" label="The full range" title="Twenty ranges, one counter." sub="Everything for a hydronic system, sorted by where it sits in the loop. Tap any range to ask for pricing and stock." />
+        <Heading num="03" label="The full range" title="Twenty ranges, one supplier." sub="Everything for a hydronic system, sorted by where it sits in the loop. Tap any range to ask for pricing and stock." />
         <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 xl:grid-cols-4 [&>*]:min-w-0">
           {GROUPS.map((g, gi) => (
             <Reveal key={g.key} delay={gi * 0.06}>
@@ -122,7 +122,7 @@ export function CatalogueIndex() {
 export function TradeBand() {
   const items = [
     { icon: BadgePercent, t: "Trade pricing", s: "Across the full range." },
-    { icon: Clock, t: "Counter opens 6:30am", s: "Monday to Friday." },
+    { icon: Clock, t: "Pick-ups from 6:30am", s: "Monday to Friday." },
     { icon: FileText, t: "Price list & portal", s: "Order and reorder online." },
     { icon: Truck, t: "Delivered to site", s: "Anywhere in Australia." },
   ];
@@ -133,7 +133,7 @@ export function TradeBand() {
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(10,16,13,0.9)_0%,rgba(10,16,13,0.7)_50%,rgba(10,16,13,0.35)_100%)]" />
       <div className="mx-auto grid max-w-[1720px] gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[1fr_1fr] lg:items-end">
         <div>
-          <Heading dark num="04" label="For the trade" title="Plumbers, installers and builders: this is your counter." />
+          <Heading dark num="04" label="For the trade" title="Plumbers, installers and builders: everything for the job, ready when you are." />
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap gap-3">
               <Button href="#contact" variant="light">Open a trade account</Button>
@@ -146,7 +146,7 @@ export function TradeBand() {
         <div className="grid gap-3 sm:grid-cols-2">
           {items.map((x, i) => (
             <Reveal key={x.t} delay={0.1 + i * 0.06}>
-              <div className="h-full rounded-2xl border border-white/15 bg-white/[0.07] p-6 backdrop-blur-md">
+              <div className="glass-dark h-full rounded-2xl p-6">
                 <x.icon className="h-5 w-5 text-white" strokeWidth={1.8} />
                 <p className="font-display mt-5 text-[19px] font-semibold">{x.t}</p>
                 <p className="mt-1 text-[14.5px] text-white/65">{x.s}</p>
@@ -173,7 +173,7 @@ export function DesignSplit() {
     <section id="design" className="mx-auto max-w-[1720px] px-5 py-20 sm:px-8 sm:py-28">
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal className="relative">
-          <div className="relative h-[420px] overflow-hidden rounded-[28px] sm:h-[560px] lg:h-full lg:min-h-[620px]">
+          <div className="card-shadow relative h-[420px] overflow-hidden rounded-[28px] sm:h-[560px] lg:h-full lg:min-h-[620px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={asset("/img/photos/manifold.webp")} alt="Underfloor heating manifold" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
           </div>
@@ -205,7 +205,7 @@ export function DesignSplit() {
           <ol className="mt-10 grid gap-3 sm:grid-cols-2">
             {STEPS.map((s, i) => (
               <Reveal key={s.t} delay={i * 0.06}>
-                <li className="h-full rounded-2xl border border-line bg-white p-5">
+                <li className="card-shadow h-full rounded-2xl border border-line bg-white p-5">
                   <span className="flex items-center justify-between">
                     <s.icon className="h-5 w-5 text-brand" strokeWidth={1.8} />
                     <span className="text-[12px] font-semibold text-mute">Step {i + 1}</span>

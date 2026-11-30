@@ -10,8 +10,8 @@ import { Arrow, Button, EASE, Heading, Reveal, useInView } from "@/components/ui
 /* ════════════════════════ 01 · How it fits together ════════════════════════ */
 
 const SOURCES = [
-  { key: "Heat pump", p: PRODUCTS.heatPumps, text: "An air-to-water heat pump pulls heat from outside air and heats the water, usually to 35–55°C. Lowest running cost, and it can cool too." },
   { key: "Gas boiler", p: PRODUCTS.gasBoilers, text: "A condensing gas boiler heats the water fast and hot, often 60–75°C. A good fit for radiator systems and homes already on gas." },
+  { key: "Heat pump", p: PRODUCTS.heatPumps, text: "An air-to-water heat pump pulls heat from outside air and heats the water, usually to 35–55°C. Lowest running cost, and it can cool too." },
   { key: "Wood fired", p: PRODUCTS.woodFired, text: "A wood heater with a water jacket heats the room it's in, and the water for every other room on the loop." },
 ];
 
@@ -217,7 +217,7 @@ export function Catalogue() {
 export function Audiences() {
   const trade = [
     { icon: BadgePercent, t: "Trade pricing", s: "Across the full range, once your account is open." },
-    { icon: Clock, t: "Counter opens 6:30am", s: "Grab it before the first job. Fridays until 2:30pm." },
+    { icon: Clock, t: "Pick-ups from 6:30am", s: "Grab it before the first job. Fridays until 2:30pm." },
     { icon: FileText, t: "Price list & trade portal", s: "Current pricing and online ordering." },
     { icon: Truck, t: "Delivered to site", s: "Anywhere in Australia." },
   ];
@@ -507,7 +507,7 @@ export function Contact() {
           </div>
 
           <Reveal delay={0.1}>
-            <div className="rounded-[28px] border border-line bg-white p-6 sm:p-10">
+            <div className="card-shadow rounded-[28px] border border-line bg-white p-6 sm:p-10">
               <AnimatePresence mode="wait">
                 {sent ? (
                   <motion.div key="ok" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, ease: EASE }} className="flex min-h-[460px] flex-col items-center justify-center text-center">

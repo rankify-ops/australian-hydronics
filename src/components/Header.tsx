@@ -41,7 +41,7 @@ const TRADE: LinkItem[] = [
   { icon: KeyRound, title: "Open a trade account", sub: "Trade pricing on the full range", href: "#trade" },
   { icon: FileText, title: "Price list", sub: "The current trade price list", href: "#trade" },
   { icon: BadgePercent, title: "Trade portal", sub: "Order, quote and reorder online", href: "#trade" },
-  { icon: Clock, title: "Early pick-ups", sub: "Trade counter opens 6:30am", href: "#contact" },
+  { icon: Clock, title: "Early pick-ups", sub: "From the warehouse, 6:30am", href: "#contact" },
 ];
 
 const RESOURCES: LinkItem[] = [
@@ -138,7 +138,7 @@ const MENUS: { key: string; label: string; render: (onNav: () => void) => ReactN
         <LinkGrid items={TRADE} onNav={onNav} />
         <div className="flex flex-col justify-between rounded-2xl bg-ink p-6 text-white">
           <div>
-            <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white/50">Trade counter</p>
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white/50">Trade pick-ups</p>
             <p className="font-display mt-2 text-[20px] font-semibold leading-tight">Pick up from 6:30am, Monday to Friday.</p>
           </div>
           <a href="#trade" onClick={onNav} className="group mt-6 inline-flex items-center gap-2 text-[14px] font-semibold">
@@ -197,7 +197,7 @@ function LoginMenu() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label="Log in"
-        className={`flex h-11 items-center gap-2 rounded-full px-3 text-[14px] font-semibold transition-colors duration-300 xl:px-4 ${open ? "bg-white shadow-[0_6px_20px_-10px_rgba(15,26,22,0.3)]" : "bg-ink/[0.05] hover:bg-ink/10"}`}
+        className={`flex h-11 items-center gap-2 rounded-full px-3 text-[14px] font-semibold transition-colors duration-300 xl:px-4 ${open ? "bg-white shadow-[0_6px_20px_-10px_rgba(15,26,22,0.3)]" : "glass-chip"}`}
       >
         <CircleUser className="h-[18px] w-[18px]" strokeWidth={1.8} />
         <span className="hidden lg:inline">Log in</span>
@@ -209,7 +209,7 @@ function LoginMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.22, ease: EASE }}
-            className="absolute right-0 top-[calc(100%+10px)] z-[120] w-[300px] rounded-2xl border border-line bg-white/95 p-2 shadow-[0_30px_70px_-30px_rgba(15,26,22,0.45)] backdrop-blur-xl"
+            className="absolute right-0 top-[calc(100%+10px)] z-[120] w-[300px] rounded-2xl border border-line bg-white/95 p-2 text-ink shadow-[0_30px_70px_-30px_rgba(15,26,22,0.45)] backdrop-blur-xl"
           >
             <a href="#trade" onClick={() => setOpen(false)} className="group flex items-center gap-3 rounded-xl p-3 hover:bg-paper">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-white"><LogIn className="h-[18px] w-[18px]" /></span>
@@ -239,15 +239,21 @@ function LoginMenu() {
   );
 }
 
+/** Dark frosted header (white text) while over the hero, light once past it.
+ *  Set to false to go back to the light header everywhere. */
+const DARK_OVER_HERO = false;
+
 export function Header() {
   const [active, setActive] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const [mobileOpen, setMobileOpen] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [overHero, setOverHero] = useState(true);
   const [searchOpen, setSearchOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const menusRef = useRef<HTMLDivElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
+  const searchBtnRef = useRef<HTMLButtonElement>(null);
   const [searchBox, setSearchBox] = useState<{ left: number; width: number } | null>(null);
   // Below 280px of room the bar is too cramped: fall back to the search icon.
   const searchFits = !!searchBox && searchBox.width >= 280;
@@ -263,7 +269,9 @@ export function Header() {
       const n = nav.getBoundingClientRect();
       const gap = 24;
       const L = menus.getBoundingClientRect().right - n.left + gap;
-      const R = right.getBoundingClientRect().left - n.left - gap;
+      // Ignore the search icon's own width, or showing it would keep the bar hidden.
+      const btn = searchBtnRef.current?.getBoundingClientRect().width ?? 0;
+      const R = right.getBoundingClientRect().left - n.left - gap + (btn ? btn + 8 : 0);
       const centre = n.width / 2;
       const half = Math.min(centre - L, R - centre, 280);
       if (half * 2 >= 360) {
@@ -281,7 +289,12 @@ export function Header() {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 10);
+    const on = () => {
+      setScrolled(window.scrollY > 10);
+      const hero = document.getElementById("top");
+      // Dark glass while the bar sits over the hero photo; light once past it.
+      setOverHero(!!hero && window.scrollY < hero.offsetHeight - 72);
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -318,16 +331,16 @@ export function Header() {
         )}
       </AnimatePresence>
 
-      <header className="fixed inset-x-0 top-0 z-[100]" onMouseLeave={close}>
+      <header className="fixed inset-x-0 top-0 z-[100]" data-tone={DARK_OVER_HERO && overHero && !active && !mobile ? "dark" : "light"} onMouseLeave={close}>
         {/* Full width, edge to edge. Frosted from the start so it reads over
             the photo banner, a touch more solid once you scroll. */}
         <div
-          className={`w-full border-b backdrop-blur-2xl backdrop-saturate-150 transition-all duration-500 ${
+          className={`glass-bar w-full border-b transition-[background-color,box-shadow,border-color] duration-500 ${
             active
-              ? "border-line bg-white/95 shadow-[0_20px_60px_-24px_rgba(15,26,22,0.35)]"
+              ? "border-white/70 bg-white/80 shadow-[0_24px_60px_-28px_rgba(15,26,22,0.35)]"
               : scrolled
-                ? "border-white/60 bg-white/75 shadow-[0_10px_40px_-20px_rgba(15,26,22,0.25)]"
-                : "border-white/40 bg-white/60"
+                ? "border-white/50 bg-white/30 shadow-[0_12px_40px_-24px_rgba(15,26,22,0.3)]"
+                : "border-white/40 bg-white/20"
           }`}
         >
           {/* One row: logo far left, then the menus, search filling the middle, log in + quote far right. 20px from each edge. */}
@@ -336,8 +349,8 @@ export function Header() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={asset("/img/logo-mark.webp")} alt="" className="h-[36px] w-auto" />
               <span className="font-display leading-[0.95]">
-                <span className="block text-[9px] font-semibold uppercase tracking-[0.28em] text-mute">Australian</span>
-                <span className="block text-[18px] font-bold uppercase tracking-[0.01em]">Hydronics</span>
+                <span className="hdr-mute block text-[9px] font-semibold uppercase tracking-[0.28em] text-mute">Australian</span>
+                <span className="hdr-ink block text-[18px] font-bold uppercase tracking-[0.01em]">Hydronics</span>
               </span>
             </a>
 
@@ -349,10 +362,10 @@ export function Header() {
                   onFocus={() => open(m.key)}
                   onClick={() => setActive(active === m.key ? null : m.key)}
                   aria-expanded={active === m.key}
-                  className="relative flex items-center gap-1 rounded-full px-3 py-2 text-[14.5px] xl:px-3.5 font-medium"
+                  className="hdr-ink relative flex items-center gap-1 rounded-full px-3 py-2 text-[14.5px] xl:px-3.5 font-medium"
                 >
                   {active === m.key && (
-                    <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-paper" transition={{ type: "spring", bounce: 0.15, duration: 0.5 }} />
+                    <motion.span layoutId="nav-pill" className="hdr-pill absolute inset-0 rounded-full bg-paper" transition={{ type: "spring", bounce: 0.15, duration: 0.5 }} />
                   )}
                   <span className="relative">{m.label}</span>
                   <svg viewBox="0 0 24 24" className={`relative h-3 w-3 transition-transform duration-300 ${active === m.key ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
@@ -373,21 +386,22 @@ export function Header() {
             </div>
 
             <div ref={rightRef} className="flex items-center justify-end gap-2 justify-self-end" onMouseEnter={close}>
-              <a href={CONTACT.phoneHref} aria-label={`Call ${CONTACT.phone}`} className="hidden h-11 w-11 flex-none items-center justify-center rounded-full bg-ink/[0.05] transition-colors hover:bg-ink/10 lg:flex 2xl:hidden">
+              <a href={CONTACT.phoneHref} aria-label={`Call ${CONTACT.phone}`} className="hidden h-11 w-11 flex-none items-center justify-center rounded-full glass-chip transition-colors lg:flex 2xl:hidden">
                 <Phone className="h-[18px] w-[18px] text-brand" />
               </a>
-              <a href={CONTACT.phoneHref} className="hidden flex-none items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-semibold 2xl:flex">
-                <Phone className="h-4 w-4 text-brand" /> {CONTACT.phone}
+              <a href={CONTACT.phoneHref} className="hdr-ink hidden flex-none items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-semibold 2xl:flex">
+                <Phone className="hdr-brand h-4 w-4 text-brand" /> {CONTACT.phone}
               </a>
               <button
+                ref={searchBtnRef}
                 aria-label="Search"
                 onClick={() => setSearchOpen((v) => !v)}
-                className={`flex h-11 w-11 flex-none items-center justify-center rounded-full bg-ink/[0.05] ${searchFits ? "xl:hidden" : ""}`}
+                className={`flex h-11 w-11 flex-none items-center justify-center rounded-full glass-chip ${searchFits ? "xl:hidden" : ""}`}
               >
                 <SearchIcon className="h-[18px] w-[18px]" />
               </button>
               <LoginMenu />
-              <a href="#contact" className="group hidden flex-none items-center gap-2 whitespace-nowrap rounded-full bg-ink px-5 py-3 text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-brand sm:inline-flex">
+              <a href="#contact" className="hdr-quote group hidden flex-none items-center gap-2 whitespace-nowrap rounded-full bg-ink px-5 py-3 text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-brand sm:inline-flex">
                 Get a quote <Arrow className="h-3.5 w-3.5" />
               </a>
               <button

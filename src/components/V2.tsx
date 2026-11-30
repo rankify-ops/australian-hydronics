@@ -40,7 +40,7 @@ export function RangeTiles() {
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
               />
-              <span aria-hidden className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,16,13,0.72)_0%,rgba(10,16,13,0.1)_45%,transparent_70%)]" />
+              <span aria-hidden className="absolute inset-0 bg-[linear-gradient(0deg,rgba(8,14,11,0.72)_0%,rgba(8,14,11,0.1)_45%,transparent_70%)]" />
               <span className="relative mt-auto flex w-full items-end justify-between gap-4 p-6 text-white">
                 <span>
                   <span className={`font-display block font-semibold tracking-[-0.02em] ${i === 0 ? "text-[clamp(26px,2.4vw,36px)]" : "text-[21px]"}`}>{t.name}</span>
@@ -130,7 +130,7 @@ export function TradeBand() {
     <section id="trade" className="relative isolate overflow-hidden text-white">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={asset("/img/photos/band-trade.webp")} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(10,16,13,0.9)_0%,rgba(10,16,13,0.7)_50%,rgba(10,16,13,0.35)_100%)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,14,11,0.9)_0%,rgba(8,14,11,0.7)_50%,rgba(8,14,11,0.35)_100%)]" />
       <div className="mx-auto grid max-w-[1720px] gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[1fr_1fr] lg:items-end">
         <div>
           <Heading dark num="04" label="For the trade" title="Plumbers, installers and builders: everything for the job, ready when you are." />

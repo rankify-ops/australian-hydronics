@@ -17,6 +17,10 @@
   --brand: #007838;
   --brand-ink: #00602d;
   --brand-soft: #e3efe7;
+  /* Deep forest: the logo green taken dark. Used for every dark surface
+     (buttons, cards, footer, system section) in place of near-black. */
+  --forest: #0c3a25;
+  --forest-deep: #062217;
   --flow: #e8643a;
   --return: #3a8fe8;
 }
@@ -32,6 +36,8 @@
   --color-brand: var(--brand);
   --color-brand-ink: var(--brand-ink);
   --color-brand-soft: var(--brand-soft);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
   --color-flow: var(--flow);
   --color-return: var(--return);
   --font-sans: var(--font-inter);
@@ -264,4 +270,48 @@ header .hdr-logo {
 }
 header[data-tone="dark"] .hdr-logo {
   filter: brightness(0) invert(1);
+}
+
+/* Forest surfaces get a faint glow of the bright logo green so they read as
+   green, not black. */
+.forest-glow {
+  background:
+    radial-gradient(60% 80% at 85% 0%, rgba(0, 120, 56, 0.35) 0%, rgba(0, 120, 56, 0) 60%),
+    radial-gradient(50% 70% at 0% 100%, rgba(0, 120, 56, 0.18) 0%, rgba(0, 120, 56, 0) 60%),
+    var(--forest-deep);
+}
+/* Small bright-green details. */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+header[data-tone="light"] .glass-bar {
+  border-color: rgba(0, 120, 56, 0.16);
+}
+
+/* "warmth" in the hero: the whole word fades slowly between warm orange and
+   ember red (no sweeping gradient), with a soft warm glow. */
+@keyframes warm-pulse {
+  0%,
+  100% {
+    background-color: #ff8a3d;
+  }
+  50% {
+    background-color: #ff4d2e;
+  }
+}
+.warm-word {
+  background-color: #ff8a3d;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 22px rgba(255, 110, 50, 0.35));
+  animation: warm-pulse 4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .warm-word {
+    animation: none;
+  }
 }

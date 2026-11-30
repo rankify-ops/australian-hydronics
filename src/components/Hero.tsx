@@ -95,7 +95,7 @@ export function Hero() {
                 {line.map((w, wi) => (
                   <span key={w} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
                     <motion.span
-                      className="mr-[0.22em] inline-block"
+                      className={`mr-[0.22em] inline-block ${w === "warmth" ? "warm-word" : ""}`}
                       initial={{ y: "105%" }}
                       animate={{ y: 0 }}
                       transition={{ duration: 0.9, delay: 0.15 + (li * 3 + wi) * 0.06, ease: EASE }}

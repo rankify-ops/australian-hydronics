@@ -31,7 +31,7 @@ export function SystemDiagram() {
   const nodes = NODES.map((n, i) => (i === 0 ? { ...n, p: source.p, text: source.text } : n));
   const node = nodes[active];
   return (
-    <section id="system" className="relative overflow-hidden bg-ink py-24 text-white sm:py-32">
+    <section id="system" className="forest-glow relative overflow-hidden py-24 text-white sm:py-32">
       <div aria-hidden className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:56px_56px]" />
       <div className="relative mx-auto max-w-[1720px] px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -106,7 +106,7 @@ export function SystemDiagram() {
           </div>
         </Reveal>
 
-        <div className="mt-14 grid gap-6 border-t border-white/10 pt-8 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
           <AnimatePresence mode="wait">
             <motion.p
               key={`${active}-${src}`}
@@ -556,7 +556,7 @@ export function Contact() {
         </div>
       </section>
 
-      <footer className="relative overflow-hidden bg-ink text-white">
+      <footer className="forest-glow relative overflow-hidden text-white">
         <div className="flow-line h-[3px]" />
         <div className="mx-auto max-w-[1720px] px-5 pt-16 sm:px-8">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -564,10 +564,10 @@ export function Contact() {
               {/* Same lockup as the header (mark + wordmark), in white, so it reads on the dark footer. */}
               <a href="#top" aria-label="Australian Hydronics home" className="inline-flex items-center gap-3.5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset("/img/logo-mark.webp")} alt="" className="h-[44px] w-auto [filter:brightness(0)_invert(1)]" />
+                <img src={asset("/img/logo-mark.webp")} alt="" className="h-[60px] w-auto [filter:brightness(0)_invert(1)]" />
                 <span className="font-display leading-[0.95]">
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.28em] text-white/60">Australian</span>
-                  <span className="block text-[22px] font-bold uppercase tracking-[0.01em] text-white">Hydronics</span>                </span>
+                  <span className="block text-[13px] font-semibold uppercase tracking-[0.28em] text-white/60">Australian</span>
+                  <span className="block text-[30px] font-bold uppercase tracking-[0.01em] text-white">Hydronics</span>                </span>
               </a>
               <p className="mt-6 max-w-[300px] text-[14.5px] text-white/55">Hydronic heating supplies for trade and homeowners. Supply only, Australia wide.</p>
             </div>

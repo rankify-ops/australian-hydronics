@@ -297,8 +297,8 @@ export function Header() {
                 : "border-white/40 bg-white/60"
           }`}
         >
-          {/* Row 1: logo far left, search in the centre, log in + quote far right. 20px from each edge. */}
-          <nav className="grid h-[72px] w-full grid-cols-[auto_1fr_auto] items-center gap-4 px-5 lg:grid-cols-[1fr_minmax(0,640px)_1fr] lg:gap-8">
+          {/* One row: logo far left, then the menus, search filling the middle, log in + quote far right. 20px from each edge. */}
+          <nav className="grid h-[72px] w-full grid-cols-[auto_1fr_auto] items-center gap-4 px-5 lg:grid-cols-[auto_auto_1fr_auto] lg:gap-6">
             <a href="#top" aria-label="Australian Hydronics home" className="flex flex-none items-center gap-2.5 justify-self-start" onMouseEnter={close}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={asset("/img/logo-mark.webp")} alt="" className="h-[36px] w-auto" />
@@ -308,16 +308,36 @@ export function Header() {
               </span>
             </a>
 
-            <div className="hidden w-full md:block" onMouseEnter={close}>
+            <div className="hidden flex-none items-center lg:flex">
+              {MENUS.map((m) => (
+                <button
+                  key={m.key}
+                  onMouseEnter={() => open(m.key)}
+                  onFocus={() => open(m.key)}
+                  onClick={() => setActive(active === m.key ? null : m.key)}
+                  aria-expanded={active === m.key}
+                  className="relative flex items-center gap-1 rounded-full px-3 py-2 text-[14.5px] xl:px-3.5 font-medium"
+                >
+                  {active === m.key && (
+                    <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-paper" transition={{ type: "spring", bounce: 0.15, duration: 0.5 }} />
+                  )}
+                  <span className="relative">{m.label}</span>
+                  <svg viewBox="0 0 24 24" className={`relative h-3 w-3 transition-transform duration-300 ${active === m.key ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              ))}
+            </div>
+            <div className="hidden w-full max-w-[560px] justify-self-center xl:block" onMouseEnter={close}>
               <LiveSearch hotkey placeholder="Search radiators, heat pumps, valves…" />
             </div>
-            <span className="md:hidden" />
+            <span className="xl:hidden" />
 
             <div className="flex items-center justify-end gap-2 justify-self-end" onMouseEnter={close}>
               <button
                 aria-label="Search"
                 onClick={() => setSearchOpen((v) => !v)}
-                className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-ink/[0.05] md:hidden"
+                className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-ink/[0.05] xl:hidden"
               >
                 <SearchIcon className="h-[18px] w-[18px]" />
               </button>
@@ -336,38 +356,12 @@ export function Header() {
             </div>
           </nav>
 
-          {/* Row 2 (desktop): the mega menus, centred, with the phone line on the right. */}
-          <div className="relative hidden h-[46px] items-center justify-center border-t border-ink/[0.06] px-5 lg:flex">
-            <div className="flex items-center gap-1">
-              {MENUS.map((m) => (
-                <button
-                  key={m.key}
-                  onMouseEnter={() => open(m.key)}
-                  onFocus={() => open(m.key)}
-                  onClick={() => setActive(active === m.key ? null : m.key)}
-                  aria-expanded={active === m.key}
-                  className="relative flex items-center gap-1 rounded-full px-4 py-1.5 text-[14.5px] font-medium"
-                >
-                  {active === m.key && (
-                    <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-paper" transition={{ type: "spring", bounce: 0.15, duration: 0.5 }} />
-                  )}
-                  <span className="relative">{m.label}</span>
-                  <svg viewBox="0 0 24 24" className={`relative h-3 w-3 transition-transform duration-300 ${active === m.key ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </button>
-              ))}
-            </div>
-            <a href={CONTACT.phoneHref} onMouseEnter={close} className="absolute right-5 flex items-center gap-2 text-[14px] font-semibold text-ink-2 hover:text-ink">
-              <Phone className="h-4 w-4 text-brand" /> {CONTACT.phone}
-            </a>
-          </div>
 
           {/* Mobile search row */}
           <AnimatePresence initial={false}>
             {searchOpen && (
-              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }} className="md:hidden">
-                <div className="px-3 pb-3">
+              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }} className="xl:hidden">
+                <div className="mx-auto max-w-[720px] px-5 pb-3">
                   <LiveSearch placeholder="Search products, trade, help…" />
                 </div>
               </motion.div>

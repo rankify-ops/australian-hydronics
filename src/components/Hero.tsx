@@ -62,7 +62,7 @@ export function Hero() {
       {/* Light wash from the left so dark type reads on bright rooms; on a phone it covers more. */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.7)_28%,rgba(255,255,255,0.2)_50%,rgba(255,255,255,0)_66%)] max-lg:bg-[linear-gradient(180deg,rgba(255,255,255,0.2)_0%,rgba(255,255,255,0.75)_40%,rgba(255,255,255,0.88)_100%)]" />
 
-      <div className="mx-auto flex w-full max-w-[1720px] flex-1 flex-col justify-center px-5 pb-10 pt-[120px] sm:px-8 lg:pt-[150px]">
+      <div className="mx-auto flex w-full max-w-[1720px] flex-1 flex-col justify-center px-5 pb-10 pt-[120px] sm:px-8 lg:pt-[110px]">
         <div className="max-w-[720px]">
           <motion.p
             initial={{ opacity: 0, y: 10 }}

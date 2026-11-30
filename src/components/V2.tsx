@@ -10,11 +10,11 @@ import { Arrow, Button, EASE, Heading, Reveal } from "@/components/ui";
 /* ════════════════════════ Shop by range: photo tiles ════════════════════════ */
 
 const TILES = [
-  { name: "Radiators", sub: "Panel, designer and vertical", img: "/img/photos/hero.webp", cls: "lg:col-span-2 lg:row-span-2" },
-  { name: "Underfloor heating", sub: "Pipe, manifolds and controls", img: "/img/photos/underfloor.webp", cls: "" },
-  { name: "Heat pumps", sub: "Air-to-water, heating and cooling", img: "/img/photos/heat-pump.webp", cls: "" },
-  { name: "Gas boilers", sub: "Condensing, wall hung", img: "/img/photos/boiler.webp", cls: "" },
-  { name: "Towel rails", sub: "Hydronic bathroom heating", img: "/img/photos/towel-rail.webp", cls: "" },
+  { name: "Radiators", sub: "Panel, designer and vertical", img: "/img/photos/tile-radiators.webp", cls: "lg:col-span-2 lg:row-span-2" },
+  { name: "Underfloor heating", sub: "Pipe, manifolds and controls", img: "/img/photos/tile-underfloor.webp", cls: "" },
+  { name: "Heat pumps", sub: "Air-to-water, heating and cooling", img: "/img/photos/tile-heat-pump.webp", cls: "" },
+  { name: "Gas boilers", sub: "Condensing, wall hung", img: "/img/photos/tile-boiler.webp", cls: "" },
+  { name: "Towel rails", sub: "Hydronic bathroom heating", img: "/img/photos/tile-towel-rail.webp", cls: "" },
 ];
 
 export function RangeTiles() {
@@ -129,7 +129,7 @@ export function TradeBand() {
   return (
     <section id="trade" className="relative isolate overflow-hidden text-white">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={asset("/img/photos/tradie.webp")} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <img src={asset("/img/photos/band-trade.webp")} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(10,16,13,0.9)_0%,rgba(10,16,13,0.7)_50%,rgba(10,16,13,0.35)_100%)]" />
       <div className="mx-auto grid max-w-[1720px] gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[1fr_1fr] lg:items-end">
         <div>

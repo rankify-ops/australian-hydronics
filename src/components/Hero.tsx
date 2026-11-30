@@ -14,8 +14,8 @@ import { Arrow, EASE } from "@/components/ui";
 // Korado interiors. Both leave open wall on the left for the copy.
 const SLIDES = [
   { src: "/img/photos/hero-bedroom-flip.webp", caption: "Korado panel radiator", pos: "50% 50%" },
-  { src: "/img/photos/hero-alt1.webp", caption: "Korado vertical panel radiator", pos: "60% 50%" },
-  { src: "/img/photos/radiator-room.webp", caption: "Korado Radik design radiator", pos: "55% 60%" },
+  { src: "/img/photos/hero-bathroom.webp", caption: "Korado towel rail", pos: "40% 50%" },
+  { src: "/img/photos/hero-living.webp", caption: "Korado vertical radiator", pos: "60% 50%" },
 ];
 
 const QUICK = [

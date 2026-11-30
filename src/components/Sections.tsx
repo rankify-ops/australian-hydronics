@@ -33,11 +33,11 @@ export function SystemDiagram() {
   return (
     <section id="system" className="relative overflow-hidden bg-ink py-24 text-white sm:py-32">
       <div aria-hidden className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:56px_56px]" />
-      <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8">
+      <div className="relative mx-auto max-w-[1720px] px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <Heading
             dark
-            num="01"
+            num="02"
             label="How it fits together"
             title="Whatever heats it, the loop is the same."
           />
@@ -154,7 +154,7 @@ export function Catalogue() {
     };
   }, []);
   return (
-    <section id="catalogue" className="mx-auto max-w-[1360px] px-5 py-24 sm:px-8 sm:py-32">
+    <section id="catalogue" className="mx-auto max-w-[1720px] px-5 py-24 sm:px-8 sm:py-32">
       <Heading num="02" label="The range" title="Shop by what the part does." sub="Twenty hydronic ranges, sorted by where they sit in the loop." />
 
       <div className="mt-14 grid gap-10 lg:grid-cols-[320px_1fr]">
@@ -223,7 +223,7 @@ export function Audiences() {
   ];
   return (
     <section id="trade" className="border-y border-line bg-white">
-      <div className="mx-auto grid max-w-[1360px] lg:grid-cols-2">
+      <div className="mx-auto grid max-w-[1720px] lg:grid-cols-2">
         <div className="border-line px-5 py-20 sm:px-8 sm:py-28 lg:border-r lg:pr-16">
           <Heading num="03" label="For the trade" title="Plumbers, installers and builders." />
           <ul className="mt-12 border-t border-line">
@@ -336,7 +336,7 @@ export function DesignService() {
   const { scrollYProgress } = useScroll({ target: track, offset: ["start 85%", "end 55%"] });
   const scale = useTransform(scrollYProgress, [0, 1], [0, 1]);
   return (
-    <section id="design" className="mx-auto max-w-[1360px] px-5 py-24 sm:px-8 sm:py-32">
+    <section id="design" className="mx-auto max-w-[1720px] px-5 py-24 sm:px-8 sm:py-32">
       <div className="grid gap-16 lg:grid-cols-[1fr_480px] lg:gap-20">
         <div>
           <Heading
@@ -382,7 +382,7 @@ export function DesignService() {
 
 export function Brands() {
   return (
-    <section className="mx-auto max-w-[1360px] px-5 pb-24 sm:px-8 sm:pb-32">
+    <section className="mx-auto max-w-[1720px] px-5 pb-24 sm:px-8 sm:pb-32">
       <Reveal>
         <div className="flex items-end justify-between gap-6 border-b border-line pb-5">
           <p className="font-display text-[22px] font-semibold tracking-[-0.02em]">Brands on the shelf</p>
@@ -426,7 +426,7 @@ export function Faq() {
   const [open, setOpen] = useState(0);
   return (
     <section className="border-t border-line bg-white">
-      <div className="mx-auto grid max-w-[1360px] gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[1fr_1.4fr]">
+      <div className="mx-auto grid max-w-[1720px] gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[1fr_1.4fr]">
         <Heading num="06" label="FAQ" title="Straight answers." />
         <div>
           {FAQ.map(([q, a], i) => (
@@ -477,7 +477,7 @@ export function Contact() {
 
   return (
     <>
-      <section id="contact" className="mx-auto max-w-[1360px] px-5 py-24 sm:px-8 sm:py-32">
+      <section id="contact" className="mx-auto max-w-[1720px] px-5 py-24 sm:px-8 sm:py-32">
         <div className="grid gap-16 lg:grid-cols-[1fr_1.15fr]">
           <div>
             <Heading num="07" label="Get a quote" title="Tell us about the job." sub="We'll come back within one business day with a parts list and a price." />
@@ -558,7 +558,7 @@ export function Contact() {
 
       <footer className="relative overflow-hidden bg-ink text-white">
         <div className="flow-line h-[3px]" />
-        <div className="mx-auto max-w-[1360px] px-5 pt-16 sm:px-8">
+        <div className="mx-auto max-w-[1720px] px-5 pt-16 sm:px-8">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div>
               {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -192,7 +192,7 @@ function LoginMenu() {
     return () => document.removeEventListener("mousedown", off);
   }, []);
   return (
-    <div ref={ref} className="relative flex-none">
+    <div ref={ref} className="relative hidden flex-none sm:block">
       <button
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
@@ -285,17 +285,19 @@ export function Header() {
         )}
       </AnimatePresence>
 
-      <header className="fixed inset-x-0 top-0 z-[100] px-3 pt-3" onMouseLeave={close}>
+      <header className="fixed inset-x-0 top-0 z-[100]" onMouseLeave={close}>
+        {/* Full width, edge to edge. Frosted from the start so it reads over
+            the photo banner, a touch more solid once you scroll. */}
         <div
-          className={`mx-auto max-w-[1360px] rounded-[22px] border transition-all duration-500 ${
+          className={`w-full border-b backdrop-blur-2xl backdrop-saturate-150 transition-all duration-500 ${
             active
-              ? "border-white/70 bg-white/90 shadow-[0_20px_60px_-24px_rgba(15,26,22,0.35)] backdrop-blur-2xl backdrop-saturate-150"
+              ? "border-line bg-white/95 shadow-[0_20px_60px_-24px_rgba(15,26,22,0.35)]"
               : scrolled
-                ? "border-white/60 bg-white/55 shadow-[0_10px_40px_-20px_rgba(15,26,22,0.25),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-2xl backdrop-saturate-150"
-                : "border-transparent bg-transparent"
+                ? "border-white/60 bg-white/75 shadow-[0_10px_40px_-20px_rgba(15,26,22,0.25)]"
+                : "border-white/40 bg-white/60"
           }`}
         >
-          <nav className="flex h-[64px] items-center justify-between gap-3 pl-4 pr-2.5">
+          <nav className="mx-auto flex h-[72px] max-w-[1720px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
             <a href="#top" aria-label="Australian Hydronics home" className="flex flex-none items-center gap-2.5" onMouseEnter={close}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={asset("/img/logo-mark.webp")} alt="" className="h-[34px] w-auto" />
@@ -381,7 +383,7 @@ export function Header() {
                 className="hidden overflow-hidden lg:block"
                 onMouseEnter={() => open(menu.key)}
               >
-                <div className="border-t border-line px-6 pb-6 pt-6">
+                <div className="mx-auto max-w-[1720px] border-t border-line px-8 pb-8 pt-7">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={menu.key}
@@ -409,7 +411,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.35, ease: EASE }}
-            className="fixed inset-x-3 bottom-3 top-[84px] z-[99] overflow-y-auto rounded-[22px] border border-line bg-white p-5 lg:hidden"
+            className="fixed inset-x-3 bottom-3 top-[80px] z-[99] overflow-y-auto rounded-[22px] border border-line bg-white p-5 lg:hidden"
             data-lenis-prevent
           >
             {[
@@ -443,6 +445,9 @@ export function Header() {
             <div className="mt-6 grid gap-2">
               <a href="#contact" onClick={() => setMobile(false)} className="rounded-full bg-ink py-4 text-center text-[15px] font-semibold text-white">
                 Get a quote
+              </a>
+              <a href="#trade" onClick={() => setMobile(false)} className="flex items-center justify-center gap-2 rounded-full border border-line py-4 text-[15px] font-semibold">
+                <CircleUser className="h-4 w-4" /> Log in to the trade portal
               </a>
               <a href={CONTACT.phoneHref} className="flex items-center justify-center gap-2 rounded-full border border-line py-4 text-[15px] font-semibold">
                 <Phone className="h-4 w-4 text-brand" /> {CONTACT.phone}

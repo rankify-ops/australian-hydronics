@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { Audiences, Brands, Catalogue, Contact, DesignService, Faq, SystemDiagram } from "@/components/Sections";
+import { Brands, Contact, Faq, SystemDiagram } from "@/components/Sections";
+import { CatalogueIndex, DesignSplit, RangeTiles, TradeBand } from "@/components/V2";
 
 export default function Home() {
   return (
@@ -8,10 +9,11 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <RangeTiles />
         <SystemDiagram />
-        <Catalogue />
-        <Audiences />
-        <DesignService />
+        <CatalogueIndex />
+        <TradeBand />
+        <DesignSplit />
         <Brands />
         <Faq />
         <Contact />

@@ -3,224 +3,146 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { asset } from "@/lib/basePath";
-import { POPULAR } from "@/content/site";
 import { LiveSearch } from "@/components/Search";
-import { Arrow, Button, EASE } from "@/components/ui";
+import { Arrow, EASE } from "@/components/ui";
 
 /*
- * Hero: the headline and a product search on the left; on the right a
- * thermostat dial. The four lead ranges take turns in the middle of it, and
- * the arc round the edge fills as each one plays, warm to cool.
+ * V2 hero: a full-width photo banner of hydronic heating in a real home.
+ * Three interiors crossfade slowly with a gentle zoom; the copy sits on a
+ * soft gradient on the left; popular categories sit along the bottom edge.
  */
 
-const SLIDE_MS = 4800;
-const R = 190;
-const C = 2 * Math.PI * R;
+// Korado interiors. Both leave open wall on the left for the copy.
+const SLIDES = [
+  { src: "/img/photos/hero-alt1.webp", caption: "Korado vertical panel radiator", pos: "60% 50%" },
+  { src: "/img/photos/radiator-room.webp", caption: "Korado Radik design radiator", pos: "55% 60%" },
+];
 
-function Dial() {
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const item = POPULAR[i].p;
-
-  useEffect(() => {
-    if (paused) return;
-    const t = setTimeout(() => setI((n) => (n + 1) % POPULAR.length), SLIDE_MS);
-    return () => clearTimeout(t);
-  }, [i, paused]);
-
-  return (
-    <div className="relative" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="relative mx-auto aspect-square w-full max-w-[560px]">
-        {/* Soft warm/cool light behind the dial. */}
-        <div aria-hidden className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(232,100,58,0.22),transparent_60%),radial-gradient(circle_at_75%_75%,rgba(58,143,232,0.2),transparent_60%)] blur-2xl" />
-
-        <svg viewBox="0 0 440 440" className="absolute inset-0 h-full w-full" aria-hidden>
-          <defs>
-            <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="var(--flow)" />
-              <stop offset="100%" stopColor="var(--return)" />
-            </linearGradient>
-          </defs>
-          {/* Face */}
-          <circle cx="220" cy="220" r="206" fill="white" stroke="var(--line)" />
-          <circle cx="220" cy="220" r="160" fill="var(--paper)" />
-          {/* Ticks */}
-          {Array.from({ length: 72 }).map((_, k) => {
-            const a = (k / 72) * Math.PI * 2 - Math.PI / 2;
-            const long = k % 6 === 0;
-            const r1 = long ? 168 : 172;
-            const r2 = 178;
-            return (
-              <line
-                key={k}
-                x1={(220 + Math.cos(a) * r1).toFixed(2)}
-                y1={(220 + Math.sin(a) * r1).toFixed(2)}
-                x2={(220 + Math.cos(a) * r2).toFixed(2)}
-                y2={(220 + Math.sin(a) * r2).toFixed(2)}
-                stroke="var(--ink)"
-                strokeOpacity={long ? 0.35 : 0.14}
-                strokeWidth={long ? 1.6 : 1}
-              />
-            );
-          })}
-          {/* Track + progress arc */}
-          <circle cx="220" cy="220" r={R} fill="none" stroke="var(--paper-2)" strokeWidth="5" />
-          <motion.circle
-            key={`${i}-${paused}`}
-            cx="220"
-            cy="220"
-            r={R}
-            fill="none"
-            stroke="url(#arc)"
-            strokeWidth="5"
-            strokeLinecap="round"
-            strokeDasharray={C}
-            transform="rotate(-90 220 220)"
-            initial={{ strokeDashoffset: C }}
-            animate={{ strokeDashoffset: paused ? C * 0.35 : 0 }}
-            transition={{ duration: paused ? 0.6 : SLIDE_MS / 1000, ease: paused ? EASE : "linear" }}
-          />
-        </svg>
-
-        {/* Product */}
-        <div className="absolute inset-[22%] flex items-center justify-center">
-          <AnimatePresence mode="popLayout">
-            <motion.img
-              key={item.slug}
-              src={asset(item.img)}
-              alt={item.name}
-              initial={{ opacity: 0, scale: 0.86, y: 16, filter: "blur(8px)" }}
-              animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, scale: 1.06, y: -12, filter: "blur(8px)" }}
-              transition={{ duration: 0.8, ease: EASE }}
-              className="max-h-full max-w-full object-contain drop-shadow-[0_24px_30px_rgba(15,26,22,0.22)]"
-            />
-          </AnimatePresence>
-        </div>
-
-        {/* Readout, like a thermostat display. */}
-        <div className="absolute bottom-[9%] left-1/2 -translate-x-1/2">
-          <AnimatePresence mode="wait">
-            <motion.a
-              key={item.slug}
-              href="#catalogue"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.35, ease: EASE }}
-              className="group flex items-center gap-2 whitespace-nowrap rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white"
-            >
-              {item.name} <Arrow className="h-3.5 w-3.5" />
-            </motion.a>
-          </AnimatePresence>
-        </div>
-      </div>
-
-      {/* Range selector */}
-      <p className="mx-auto mt-6 max-w-[560px] text-center text-[11.5px] font-semibold uppercase tracking-[0.14em] text-mute">Popular categories</p>
-      <div className="mx-auto mt-3 grid max-w-[560px] grid-cols-3 gap-1.5">
-        {POPULAR.map((f, k) => (
-          <button
-            key={f.p.slug}
-            onClick={() => setI(k)}
-            className={`rounded-xl px-2 py-2.5 text-[12.5px] font-semibold transition-colors duration-300 sm:text-[13px] ${
-              k === i ? "bg-white text-ink shadow-[0_6px_20px_-10px_rgba(15,26,22,0.3)]" : "text-mute hover:text-ink"
-            }`}
-          >
-            {f.short}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-const word = {
-  hidden: { opacity: 0, y: "0.6em" },
-  show: (k: number) => ({ opacity: 1, y: 0, transition: { duration: 0.9, delay: 0.1 + k * 0.06, ease: EASE } }),
-};
+const QUICK = [
+  { label: "Radiators", href: "#ranges" },
+  { label: "Underfloor", href: "#ranges" },
+  { label: "Heat pumps", href: "#ranges" },
+  { label: "Gas boilers", href: "#ranges" },
+  { label: "Towel rails", href: "#ranges" },
+  { label: "Valves & pumps", href: "#ranges" },
+];
 
 export function Hero() {
-  const lines = [["Every", "part"], ["of", "the", "system."], ["One", "supplier."]];
-  let k = 0;
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setTimeout(() => setI((n) => (n + 1) % SLIDES.length), 7000);
+    return () => clearTimeout(t);
+  }, [i]);
+
   return (
-    <section id="top" className="relative overflow-hidden pb-16 pt-[112px] sm:pt-[132px] lg:pb-24">
-      {/* Fine blueprint grid, fading out. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 [background-image:linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(70%_60%_at_70%_40%,black,transparent)] opacity-60"
-      />
+    <section id="top" className="relative isolate flex min-h-[700px] flex-col overflow-hidden bg-paper text-ink lg:h-[100svh] lg:max-h-[1000px]">
+      {/* Photos */}
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={i}
+          className="absolute inset-0 -z-20"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.6, ease: "easeInOut" }}
+        >
+          <motion.img
+            src={asset(SLIDES[i].src)}
+            alt=""
+            className="h-full w-full object-cover"
+            style={{ objectPosition: SLIDES[i].pos }}
+            initial={{ scale: 1.08 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 9, ease: "linear" }}
+          />
+        </motion.div>
+      </AnimatePresence>
 
-      <div className="relative mx-auto grid max-w-[1360px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.08fr_1fr] lg:gap-8">
-        <div>
+      {/* Legibility: dark from the left and from the bottom, clear on the right. */}
+      {/* Light wash from the left so dark type reads on bright rooms; on a phone it covers more. */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(244,242,237,0.96)_0%,rgba(244,242,237,0.85)_30%,rgba(244,242,237,0.35)_55%,rgba(244,242,237,0)_75%)] max-lg:bg-[linear-gradient(180deg,rgba(244,242,237,0.35)_0%,rgba(244,242,237,0.82)_40%,rgba(244,242,237,0.9)_100%)]" />
+
+      <div className="mx-auto flex w-full max-w-[1720px] flex-1 flex-col justify-center px-5 pb-10 pt-[120px] sm:px-8 lg:pt-[96px]">
+        <div className="max-w-[720px]">
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-mute"
-          >
-            <span className="text-brand">Hydronic supply</span>
-            <span className="hidden h-1 w-1 rounded-full bg-mute/50 sm:block" />
-            <span className="hidden sm:inline">Trade & homeowners</span>
-            <span className="h-1 w-1 rounded-full bg-mute/50" />
-            Australia wide
-          </motion.p>
-
-          <h1 className="font-display mt-6 text-[clamp(44px,5.7vw,88px)] font-semibold leading-[0.92] tracking-[-0.045em]">
-            {lines.map((l, li) => (
-              <span key={li} className="block overflow-hidden pb-[0.06em]">
-                {l.map((w) => (
-                  <motion.span key={w + li} custom={k++} variants={word} initial="hidden" animate="show" className={`mr-[0.22em] inline-block ${w === "One" || w === "supplier." ? "text-brand" : ""}`}>
-                    {w}
-                  </motion.span>
-                ))}
-              </span>
-            ))}
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.6, ease: EASE }}
-            className="mt-7 max-w-[500px] text-[17px] leading-relaxed text-ink-2"
+            transition={{ duration: 0.8, ease: EASE }}
+            className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-3.5 py-1.5 text-[12.5px] font-semibold backdrop-blur-md"
           >
-            Heat pumps, boilers, underfloor, radiators, valves and the fittings between them, in stock at Carrum Downs and shipped Australia wide. Supply only.
+            <span className="h-1.5 w-1.5 rounded-full bg-flow" />
+            Hydronic heating supplies · Australia wide
           </motion.p>
 
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.72, ease: EASE }} className="mt-9">
-            <div className="max-w-[540px]">
-              <LiveSearch variant="hero" placeholder="Start typing: heat pump, manifold, valve…" />
-            </div>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Button href="#design">Get a system designed</Button>
-              <Button href="#trade" variant="ghost">
-                Open a trade account
-              </Button>
-            </div>
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.1, ease: EASE }}
+            className="font-display mt-6 text-balance text-[clamp(42px,5.6vw,84px)] font-semibold leading-[0.95] tracking-[-0.04em]"
+          >
+            Quiet, even warmth in every room.
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.25, ease: EASE }}
+            className="mt-6 max-w-[540px] text-[clamp(16px,1.2vw,18.5px)] leading-relaxed text-ink-2"
+          >
+            Radiators, underfloor heating, heat pumps, boilers and every part between. Supply only, for trade and homeowners, from our Carrum Downs warehouse.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.4, ease: EASE }}
+            className="mt-9 max-w-[560px]"
+          >
+            <LiveSearch variant="hero" placeholder="Search radiators, heat pumps, manifolds…" />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.5, ease: EASE }}
+            className="mt-6 flex flex-wrap gap-3"
+          >
+            <a href="#design" className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-brand">
+              Get a system designed <Arrow />
+            </a>
+            <a href="#trade" className="group inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-white/60 px-6 py-3.5 text-[15px] font-semibold backdrop-blur-md transition-colors hover:bg-white">
+              Trade account <Arrow />
+            </a>
           </motion.div>
         </div>
-
-        <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: 0.2, ease: EASE }}>
-          <Dial />
-        </motion.div>
       </div>
 
-      {/* Facts ribbon, underlined by the flow/return line. */}
-      <div className="relative mx-auto mt-16 max-w-[1360px] px-5 sm:px-8 lg:mt-20">
-        <div className="flow-line h-[2px] w-full rounded-full opacity-70" />
-        <dl className="grid grid-cols-2 gap-y-6 pt-7 sm:grid-cols-4">
-          {[
-            ["Supply only", "For your installer"],
-            ["Trade pricing", "With a trade account"],
-            ["From 6:30am", "Trade counter pick-ups"],
-            ["5-year", "Extended warranty available"],
-          ].map(([a, b]) => (
-            <div key={a}>
-              <dt className="font-display text-[22px] font-semibold tracking-[-0.02em]">{a}</dt>
-              <dd className="mt-1 text-[14px] text-mute">{b}</dd>
+      {/* Bottom edge: quick categories + slide indicator */}
+      <div className="border-t border-white/60 bg-white/55 backdrop-blur-xl backdrop-saturate-150">
+        <div className="mx-auto flex w-full max-w-[1720px] items-center gap-6 px-5 py-4 sm:px-8">
+          <span className="hidden flex-none text-[12px] font-semibold uppercase tracking-[0.14em] text-mute md:block">Popular</span>
+          <div className="-mx-1 flex min-w-0 flex-1 gap-1 overflow-x-auto" data-lenis-prevent-wheel>
+            {QUICK.map((q) => (
+              <a key={q.label} href={q.href} className="flex-none whitespace-nowrap rounded-full px-4 py-2 text-[14px] font-medium text-ink-2 transition-colors hover:bg-white hover:text-ink">
+                {q.label}
+              </a>
+            ))}
+          </div>
+          <div className="hidden flex-none items-center gap-3 lg:flex">
+            <AnimatePresence mode="wait">
+              <motion.span key={i} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} className="text-[13px] text-mute">
+                {SLIDES[i].caption}
+              </motion.span>
+            </AnimatePresence>
+            <div className="flex gap-1.5">
+              {SLIDES.map((s, k) => (
+                <button key={s.src} aria-label={`Show photo ${k + 1}`} onClick={() => setI(k)} className="relative h-[3px] w-8 overflow-hidden rounded-full bg-ink/15">
+                  {k === i && <motion.span className="absolute inset-y-0 left-0 bg-ink" initial={{ width: 0 }} animate={{ width: "100%" }} transition={{ duration: 7, ease: "linear" }} />}
+                </button>
+              ))}
             </div>
-          ))}
-        </dl>
+          </div>
+        </div>
       </div>
     </section>
   );

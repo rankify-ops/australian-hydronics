@@ -88,6 +88,20 @@ export function LiveSearch({
       .map(([h]) => h);
   }, [query]);
 
+  // Search and the mega menus never show at once: a menu opening closes this,
+  // and opening this tells the header to close its menu.
+  useEffect(() => {
+    const shut = () => {
+      setOpen(false);
+      input.current?.blur();
+    };
+    window.addEventListener("ah:menu-open", shut);
+    return () => window.removeEventListener("ah:menu-open", shut);
+  }, []);
+  useEffect(() => {
+    if (open) window.dispatchEvent(new Event("ah:search-open"));
+  }, [open]);
+
   useEffect(() => {
     const off = (e: MouseEvent) => {
       if (!wrap.current?.contains(e.target as Node)) setOpen(false);
@@ -188,6 +202,7 @@ export function LiveSearch({
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
+          onClick={() => setOpen(true)}
           onKeyDown={onKey}
           placeholder={placeholder}
           role="combobox"

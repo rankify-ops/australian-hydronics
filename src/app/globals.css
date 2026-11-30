@@ -257,3 +257,11 @@ header .hdr-quote {
     color 0.45s ease,
     box-shadow 0.45s ease;
 }
+
+/* Logo swish: white with the white type over the hero, brand green on the light bar. */
+header .hdr-logo {
+  transition: filter 0.45s ease;
+}
+header[data-tone="dark"] .hdr-logo {
+  filter: brightness(0) invert(1);
+}

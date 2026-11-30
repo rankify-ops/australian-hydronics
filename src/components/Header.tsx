@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { asset } from "@/lib/basePath";
-import { CONTACT, GROUPS, PRODUCTS } from "@/content/site";
+import { CONTACT, GROUPS } from "@/content/site";
 import { Arrow, EASE } from "@/components/ui";
 import { LiveSearch } from "@/components/Search";
 import { CircleUser, LogIn, Search as SearchIcon, UserPlus } from "lucide-react";
@@ -60,7 +60,7 @@ const COMPANY: LinkItem[] = [
 
 function LinkGrid({ items, onNav }: { items: LinkItem[]; onNav: () => void }) {
   return (
-    <div className="grid grid-cols-2 gap-1">
+    <div className="grid grid-cols-2 content-start gap-1">
       {items.map((l) => (
         <a key={l.title} href={l.href} onClick={onNav} className="group flex gap-4 rounded-2xl p-4 transition-colors duration-300 hover:bg-paper">
           <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-brand-soft text-brand transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110">
@@ -76,19 +76,28 @@ function LinkGrid({ items, onNav }: { items: LinkItem[]; onNav: () => void }) {
   );
 }
 
-function Feature({ img, kicker, title, cta, href, onNav }: { img: string; kicker: string; title: string; cta: string; href: string; onNav: () => void }) {
+/** The one side card every mega menu uses: dark, kicker + line + action. */
+function SideCard({ kicker, title, cta, href, onNav }: { kicker: string; title: string; cta: string; href: string; onNav: () => void }) {
   return (
-    <a href={href} onClick={onNav} className="group relative flex flex-col overflow-hidden rounded-2xl bg-paper p-6">
-      <span className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-brand">{kicker}</span>
-      <span className="font-display mt-2 text-[20px] font-semibold leading-tight tracking-[-0.02em]">{title}</span>
-      <span className="relative my-4 flex h-[130px] items-center justify-center">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset(img)} alt="" className="max-h-full max-w-[80%] object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
+    <a href={href} onClick={onNav} className="group flex h-full flex-col justify-between rounded-2xl bg-ink p-6 text-white">
+      <span>
+        <span className="block text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white/50">{kicker}</span>
+        <span className="font-display mt-2 block text-[20px] font-semibold leading-tight">{title}</span>
       </span>
-      <span className="inline-flex items-center gap-2 text-[14px] font-semibold">
+      <span className="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold">
         {cta} <Arrow />
       </span>
     </a>
+  );
+}
+
+/** Links on the left, side card on the right. Same for every menu. */
+function MenuLayout({ items, card, onNav }: { items: LinkItem[]; card: Omit<Parameters<typeof SideCard>[0], "onNav">; onNav: () => void }) {
+  return (
+    <div className="grid grid-cols-[1fr_300px] gap-8">
+      <LinkGrid items={items} onNav={onNav} />
+      <SideCard {...card} onNav={onNav} />
+    </div>
   );
 }
 
@@ -116,7 +125,9 @@ const MENUS: { key: string; label: string; render: (onNav: () => void) => ReactN
             </ul>
           </div>
         ))}
-        <Feature img={PRODUCTS.packages.img} kicker="Start here" title="Not sure what you need?" cta="Get a system designed" href="#design" onNav={onNav} />
+        <div className="self-start">
+          <SideCard kicker="Start here" title="Not sure what you need? We'll size the system." cta="Get a system designed" href="#design" onNav={onNav} />
+        </div>
       </div>
     ),
   },
@@ -124,59 +135,44 @@ const MENUS: { key: string; label: string; render: (onNav: () => void) => ReactN
     key: "systems",
     label: "Systems",
     render: (onNav) => (
-      <div className="grid grid-cols-[1fr_300px] gap-8">
-        <LinkGrid items={SYSTEMS} onNav={onNav} />
-        <Feature img={PRODUCTS.heatPumps.img} kicker="Most asked about" title="Heat pump hydronics" cta="See how it fits together" href="#system" onNav={onNav} />
-      </div>
+      <MenuLayout
+        items={SYSTEMS}
+        onNav={onNav}
+        card={{ kicker: "How it works", title: "Every heat source, one hydronic loop.", cta: "See how it fits together", href: "#system" }}
+      />
     ),
   },
   {
     key: "trade",
     label: "Trade",
     render: (onNav) => (
-      <div className="grid grid-cols-[1fr_300px] gap-8">
-        <LinkGrid items={TRADE} onNav={onNav} />
-        <div className="flex flex-col justify-between rounded-2xl bg-ink p-6 text-white">
-          <div>
-            <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white/50">Trade pick-ups</p>
-            <p className="font-display mt-2 text-[20px] font-semibold leading-tight">Pick up from 6:30am, Monday to Friday.</p>
-          </div>
-          <a href="#trade" onClick={onNav} className="group mt-6 inline-flex items-center gap-2 text-[14px] font-semibold">
-            Open an account <Arrow />
-          </a>
-        </div>
-      </div>
+      <MenuLayout
+        items={TRADE}
+        onNav={onNav}
+        card={{ kicker: "Trade pick-ups", title: "Pick up from 6:30am, Monday to Friday.", cta: "Open an account", href: "#trade" }}
+      />
     ),
   },
   {
     key: "resources",
     label: "Resources",
     render: (onNav) => (
-      <div className="grid grid-cols-[1fr_300px] gap-8">
-        <LinkGrid items={RESOURCES} onNav={onNav} />
-        <Feature img={PRODUCTS.underfloor.img} kicker="Free service" title="Send us your plans" cta="Request a design" href="#design" onNav={onNav} />
-      </div>
+      <MenuLayout
+        items={RESOURCES}
+        onNav={onNav}
+        card={{ kicker: "Free service", title: "Send us your plans and we'll size the system.", cta: "Request a design", href: "#design" }}
+      />
     ),
   },
   {
     key: "company",
     label: "Company",
     render: (onNav) => (
-      <div className="grid grid-cols-[1fr_300px] gap-8">
-        <LinkGrid items={COMPANY} onNav={onNav} />
-        <div className="rounded-2xl bg-paper p-6">
-          <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-mute">Office hours</p>
-          {CONTACT.office.map(([d, h]) => (
-            <p key={d} className="mt-3 flex justify-between text-[14px]">
-              <span className="text-mute">{d}</span>
-              <span className="font-medium">{h}</span>
-            </p>
-          ))}
-          <a href={CONTACT.phoneHref} className="font-display mt-6 block text-[22px] font-semibold tracking-[-0.02em] hover:text-brand">
-            {CONTACT.phone}
-          </a>
-        </div>
-      </div>
+      <MenuLayout
+        items={COMPANY}
+        onNav={onNav}
+        card={{ kicker: "Office hours", title: "Mon to Thu 7:30am – 4pm, Fri 7:30am – 3pm.", cta: `Call ${CONTACT.phone}`, href: CONTACT.phoneHref }}
+      />
     ),
   },
 ];
@@ -308,6 +304,19 @@ export function Header() {
     if (timer.current) clearTimeout(timer.current);
     setActive(k);
   };
+
+  // Keep the search dropdown and mega menus from overlapping.
+  useEffect(() => {
+    if (active) window.dispatchEvent(new Event("ah:menu-open"));
+  }, [active]);
+  useEffect(() => {
+    const onSearch = () => {
+      if (timer.current) clearTimeout(timer.current);
+      setActive(null);
+    };
+    window.addEventListener("ah:search-open", onSearch);
+    return () => window.removeEventListener("ah:search-open", onSearch);
+  }, []);
   const close = () => {
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setActive(null), 160);
@@ -347,7 +356,7 @@ export function Header() {
           <nav ref={navRef} className="relative grid h-[72px] w-full grid-cols-[auto_1fr_auto] items-center gap-4 px-5 lg:grid-cols-[auto_auto_1fr_auto] lg:gap-6">
             <a href="#top" aria-label="Australian Hydronics home" className="flex flex-none items-center gap-2.5 justify-self-start" onMouseEnter={close}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset("/img/logo-mark.webp")} alt="" className="h-[36px] w-auto" />
+              <img src={asset("/img/logo-mark.webp")} alt="" className="hdr-logo h-[36px] w-auto" />
               <span className="font-display leading-[0.95]">
                 <span className="hdr-mute block text-[9px] font-semibold uppercase tracking-[0.28em] text-mute">Australian</span>
                 <span className="hdr-ink block text-[18px] font-bold uppercase tracking-[0.01em]">Hydronics</span>

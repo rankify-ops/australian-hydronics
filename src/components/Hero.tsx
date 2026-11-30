@@ -3,7 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { asset } from "@/lib/basePath";
-import { LiveSearch } from "@/components/Search";
 import { Arrow, EASE } from "@/components/ui";
 
 /*
@@ -14,6 +13,7 @@ import { Arrow, EASE } from "@/components/ui";
 
 // Korado interiors. Both leave open wall on the left for the copy.
 const SLIDES = [
+  { src: "/img/photos/hero-bedroom-flip.webp", caption: "Korado panel radiator", pos: "50% 50%" },
   { src: "/img/photos/hero-alt1.webp", caption: "Korado vertical panel radiator", pos: "60% 50%" },
   { src: "/img/photos/radiator-room.webp", caption: "Korado Radik design radiator", pos: "55% 60%" },
 ];
@@ -35,7 +35,7 @@ export function Hero() {
   }, [i]);
 
   return (
-    <section id="top" className="relative isolate flex min-h-[700px] flex-col overflow-hidden bg-paper text-ink lg:h-[100svh] lg:max-h-[1000px]">
+    <section id="top" className="relative isolate flex min-h-[700px] flex-col overflow-hidden bg-white text-ink lg:h-[100svh] lg:max-h-[1000px]">
       {/* Photos */}
       <AnimatePresence initial={false}>
         <motion.div
@@ -49,7 +49,7 @@ export function Hero() {
           <motion.img
             src={asset(SLIDES[i].src)}
             alt=""
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover saturate-[1.04]"
             style={{ objectPosition: SLIDES[i].pos }}
             initial={{ scale: 1.08 }}
             animate={{ scale: 1 }}
@@ -60,9 +60,9 @@ export function Hero() {
 
       {/* Legibility: dark from the left and from the bottom, clear on the right. */}
       {/* Light wash from the left so dark type reads on bright rooms; on a phone it covers more. */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(244,242,237,0.96)_0%,rgba(244,242,237,0.85)_30%,rgba(244,242,237,0.35)_55%,rgba(244,242,237,0)_75%)] max-lg:bg-[linear-gradient(180deg,rgba(244,242,237,0.35)_0%,rgba(244,242,237,0.82)_40%,rgba(244,242,237,0.9)_100%)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.7)_28%,rgba(255,255,255,0.2)_50%,rgba(255,255,255,0)_66%)] max-lg:bg-[linear-gradient(180deg,rgba(255,255,255,0.2)_0%,rgba(255,255,255,0.75)_40%,rgba(255,255,255,0.88)_100%)]" />
 
-      <div className="mx-auto flex w-full max-w-[1720px] flex-1 flex-col justify-center px-5 pb-10 pt-[120px] sm:px-8 lg:pt-[96px]">
+      <div className="mx-auto flex w-full max-w-[1720px] flex-1 flex-col justify-center px-5 pb-10 pt-[120px] sm:px-8 lg:pt-[150px]">
         <div className="max-w-[720px]">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -95,17 +95,8 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.4, ease: EASE }}
-            className="mt-9 max-w-[560px]"
-          >
-            <LiveSearch variant="hero" placeholder="Search radiators, heat pumps, manifolds…" />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.5, ease: EASE }}
-            className="mt-6 flex flex-wrap gap-3"
+            className="mt-9 flex flex-wrap gap-3"
           >
             <a href="#design" className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-brand">
               Get a system designed <Arrow />
@@ -118,7 +109,7 @@ export function Hero() {
       </div>
 
       {/* Bottom edge: quick categories + slide indicator */}
-      <div className="border-t border-white/60 bg-white/55 backdrop-blur-xl backdrop-saturate-150">
+      <div className="border-t border-white/70 bg-white/65 backdrop-blur-xl backdrop-saturate-150">
         <div className="mx-auto flex w-full max-w-[1720px] items-center gap-6 px-5 py-4 sm:px-8">
           <span className="hidden flex-none text-[12px] font-semibold uppercase tracking-[0.14em] text-mute md:block">Popular</span>
           <div className="-mx-1 flex min-w-0 flex-1 gap-1 overflow-x-auto" data-lenis-prevent-wheel>
